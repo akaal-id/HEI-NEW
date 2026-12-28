@@ -208,7 +208,7 @@ export default function OverviewSection() {
           </div>
           <div className={styles.subsectionImage}>
             <Image
-              src="/images/exhibition-1.png"
+              src="/images/exhibition-1.webp"
               alt="HEI 2026 Exhibition"
               width={800}
               height={450}
@@ -237,7 +237,7 @@ export default function OverviewSection() {
           <div className={styles.imageGrid}>
             <div className={styles.tennisImageContainer}>
               <Image
-                src="/images/tennis-indoor.png"
+                src="/images/tennis-indoor.webp"
                 alt="D-8 Halal Expo Indonesia 2026 Venue 1"
                 width={800}
                 height={480}

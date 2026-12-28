@@ -53,7 +53,7 @@ export default function Footer() {
               <Image
                 src="/D8-assets/logo_D8_hor_white.svg"
                 alt="HEI 2026"
-                width={120}
+                width={145}
                 height={60}
                 style={{ width: 'auto', height: '60px' }}
               />

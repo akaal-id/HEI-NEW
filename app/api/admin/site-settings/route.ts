@@ -1,6 +1,7 @@
+import { revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuthenticatedAdmin } from '../../../lib/supabaseServerAuth';
-import { getSupabaseAdminClient } from '../../../lib/supabase';
+import { getSupabaseAdminClient, PUBLIC_CONTENT_TAG } from '../../../lib/supabase';
 import {
   DEFAULT_SITE_SETTINGS,
   rowToSiteSettings,
@@ -52,5 +53,6 @@ export async function PUT(request: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidateTag(PUBLIC_CONTENT_TAG, { expire: 0 });
   return NextResponse.json({ settings: rowToSiteSettings(data) });
 }

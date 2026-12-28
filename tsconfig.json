@@ -40,6 +40,7 @@
   ],
   "exclude": [
     "node_modules",
-    "tmp"
+    "tmp",
+    "../../../../../../../../../../../../var/folders/jk/8930bmds7f9325r7j_d6tpym0000gn/T/hei-2026-next"
   ]
 }

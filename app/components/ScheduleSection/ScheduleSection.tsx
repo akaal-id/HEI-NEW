@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   grandSchedule,
   heiTalkSchedule,
@@ -50,13 +50,13 @@ const SCHEDULE_VIEWS: ScheduleView[] = [
   // },
 ];
 
-function getDefaultExpandedDate(dates: string[]): Set<string> {
-  return dates.length > 0 ? new Set([dates[0]]) : new Set();
+function getDefaultExpandedDate(items: ScheduleView['items']): Set<string> {
+  return new Set(groupByDay(items).slice(0, 1).map((group) => group.date));
 }
 
 export default function ScheduleSection() {
   const [activeView, setActiveView] = useState<ScheduleViewId>('grand');
-  const [expandedDates, setExpandedDates] = useState<Set<string>>(new Set());
+  const [expandedDates, setExpandedDates] = useState(() => getDefaultExpandedDate(grandSchedule));
 
   const currentView = SCHEDULE_VIEWS.find((view) => view.id === activeView) ?? SCHEDULE_VIEWS[0];
 
@@ -70,9 +70,10 @@ export default function ScheduleSection() {
     [dayGroups]
   );
 
-  useEffect(() => {
-    setExpandedDates(getDefaultExpandedDate(dayDates));
-  }, [activeView, dayDates]);
+  const selectView = (view: ScheduleView) => {
+    setActiveView(view.id);
+    setExpandedDates(getDefaultExpandedDate(view.items));
+  };
 
   const toggleDay = (date: string) => {
     setExpandedDates((prev) => {
@@ -122,7 +123,7 @@ export default function ScheduleSection() {
                   aria-selected={isActive}
                   aria-controls={`schedule-panel-${view.id}`}
                   className={`${styles.tab} ${isActive ? styles.tabActive : ''}`}
-                  onClick={() => setActiveView(view.id)}
+                  onClick={() => selectView(view)}
                 >
                   {view.label}
                 </button>

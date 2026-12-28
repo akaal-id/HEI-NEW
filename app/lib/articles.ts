@@ -280,7 +280,7 @@ const SPREADSHEET_ID = process.env.GOOGLE_SHEETS_SPREADSHEET_ID || '1OxE-sFGQ4hq
 const GID = process.env.GOOGLE_SHEETS_GID || '0';
 
 type ArticleFetchOptions = {
-  /** ISR revalidate interval in seconds. Omit for always-fresh (dynamic) fetches. */
+  /** ISR revalidate interval in seconds. Defaults to 60. */
   revalidate?: number;
 };
 
@@ -296,13 +296,9 @@ async function fetchFromGoogleSheets(
     const url = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/export?format=csv&gid=${GID}`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
-    const fetchOptions: RequestInit =
-      options.revalidate != null && options.revalidate > 0
-        ? { next: { revalidate: options.revalidate } }
-        : { cache: 'no-store' };
 
     const response = await fetch(url, {
-      ...fetchOptions,
+      next: { revalidate: options.revalidate ?? 60 },
       signal: controller.signal,
     }).finally(() => clearTimeout(timeout));
     

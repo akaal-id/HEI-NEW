@@ -321,7 +321,7 @@ export default function Navbar({
             <Image
               src="/icon/D8 HEI Logo Long.svg"
               alt="D-8 Halal Expo Indonesia 2027"
-              width={200}
+              width={281}
               height={60}
               className={styles.logo}
               priority
