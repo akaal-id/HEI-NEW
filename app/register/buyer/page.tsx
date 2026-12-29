@@ -180,7 +180,7 @@ export default function RegisterBuyerPage() {
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
           <h1 className={styles.heroTitle}>Register as Buyer</h1>
-          <p className={styles.heroSubtitle}>D-8 Halal Expo Indonesia 2026</p>
+          <p className={styles.heroSubtitle}>D-8 Halal Expo Indonesia 2027</p>
         </div>
       </section>
 
@@ -388,7 +388,7 @@ export default function RegisterBuyerPage() {
         rows={buildConfirmRows()}
         email={modalPhase === 'success' ? submittedEmail : email.trim()}
         successTitle="Registration submitted!"
-        successMessage="Thank you for registering. Please check your inbox for a confirmation email from D-8 Halal Expo Indonesia 2026."
+        successMessage="Thank you for registering. Please check your inbox for a confirmation email from D-8 Halal Expo Indonesia 2027."
         isSubmitting={isSubmitting}
         error={modalError}
         onClose={handleModalClose}

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Register | D-8 Halal Expo Indonesia 2026',
-  description: 'Register as Exhibitor, Buyer, or Visitor for D-8 Halal Expo Indonesia 2026. B2B halal exhibition, Jakarta, April 2026.',
+  title: 'Register | D-8 Halal Expo Indonesia 2027',
+  description: 'Register as Exhibitor, Buyer, or Visitor for D-8 Halal Expo Indonesia 2027. B2B halal exhibition, Jakarta, July 2027.',
   keywords: [
-    'HEI 2026 registration',
+    'HEI 2027 registration',
     'D-8 Halal Expo registration',
     'Halal exhibitor registration',
     'Halal buyer registration',
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
     'Halal business event registration',
   ],
   openGraph: {
-    title: 'Register | D-8 Halal Expo Indonesia 2026',
-    description: 'Register as Exhibitor, Buyer, or Visitor for D-8 Halal Expo Indonesia 2026. B2B halal exhibition in Jakarta, April 2026.',
+    title: 'Register | D-8 Halal Expo Indonesia 2027',
+    description: 'Register as Exhibitor, Buyer, or Visitor for D-8 Halal Expo Indonesia 2027. B2B halal exhibition in Jakarta, July 2027.',
     url: 'https://halalexpoindonesia.com/register',
   },
   alternates: {

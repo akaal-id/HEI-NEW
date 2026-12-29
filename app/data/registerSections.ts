@@ -35,7 +35,7 @@ export const REGISTER_SECTIONS: RegisterSection[] = [
     id: 'visitor',
     eyebrow: 'Visitor Registration',
     title: 'GET YOUR FREE TICKET',
-    subtitle: 'D-8 Halal Expo Indonesia 2026 · Jakarta · July 2026',
+    subtitle: 'D-8 Halal Expo Indonesia 2027 · Jakarta · July 2027',
     variant: 'main',
     options: [
       {
@@ -49,8 +49,8 @@ export const REGISTER_SECTIONS: RegisterSection[] = [
   {
     id: 'main',
     eyebrow: 'Main Event',
-    title: 'D-8 Halal Expo Indonesia 2026',
-    subtitle: 'Jakarta · July 2026',
+    title: 'D-8 Halal Expo Indonesia 2027',
+    subtitle: 'Jakarta · July 2027',
     variant: 'main',
     options: [
       {
@@ -71,7 +71,7 @@ export const REGISTER_SECTIONS: RegisterSection[] = [
     id: 'hei-talk',
     eyebrow: 'Conference Program',
     title: 'D-8 HEI Talk',
-    subtitle: 'Jakarta · July 2026',
+    subtitle: 'Jakarta · July 2027',
     variant: 'main',
     options: [
       {

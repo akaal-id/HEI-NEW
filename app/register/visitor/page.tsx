@@ -302,15 +302,15 @@ export default function RegisterVisitorPage() {
   const totalVisitors = isGroupRegistration ? groupMembers.length + 1 : 1;
   const successMessage =
     submittedCount > 1
-      ? `Thank you for registering ${submittedCount} visitors. Please check your inbox for confirmation emails from D-8 Halal Expo Indonesia 2026.`
-      : 'Thank you for registering. Please check your inbox for a confirmation email from D-8 Halal Expo Indonesia 2026.';
+      ? `Thank you for registering ${submittedCount} visitors. Please check your inbox for confirmation emails from D-8 Halal Expo Indonesia 2027.`
+      : 'Thank you for registering. Please check your inbox for a confirmation email from D-8 Halal Expo Indonesia 2027.';
 
   return (
     <main className={styles.page}>
       <section className={styles.heroSection}>
         <div className={styles.heroContainer}>
           <h1 className={styles.heroTitle}>Register as Visitor</h1>
-          <p className={styles.heroSubtitle}>D-8 Halal Expo Indonesia 2026</p>
+          <p className={styles.heroSubtitle}>D-8 Halal Expo Indonesia 2027</p>
         </div>
       </section>
 

@@ -52,7 +52,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/programs/hei-talk/register',
-        destination: 'https://talk.halalexpoindonesia.com',
+        destination: '/register/exhibitor', // talk.halalexpoindonesia.com is disabled for now
         permanent: false,
       },
       {
