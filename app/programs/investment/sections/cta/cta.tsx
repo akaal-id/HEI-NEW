@@ -37,7 +37,7 @@ export default function CtaSection() {
           </p>
 
           <div className={styles.subBlock}>
-            <h3 className={styles.subTitle}>Register Your Interest Today</h3>
+            <h3 className={styles.subTitle}>Talk to Our Team Today</h3>
             <p className={styles.body}>
               Build your profile, get verified, and unlock a curated pipeline of
               investment opportunities at D-8 Halal Expo Indonesia 2026.

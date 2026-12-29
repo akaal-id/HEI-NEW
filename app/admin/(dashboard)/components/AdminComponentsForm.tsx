@@ -86,7 +86,8 @@ function NavItemRow({
   indent: boolean;
   lockedOff?: boolean;
   onVisibleChange: (visible: boolean) => void;
-  onEnabledChange: (enabled: boolean) => void;
+  /** Omit to hide the enabled toggle. */
+  onEnabledChange?: (enabled: boolean) => void;
 }) {
   const displayVisible = lockedOff ? false : item.visible;
   const displayEnabled = lockedOff ? false : item.enabled;
@@ -104,7 +105,7 @@ function NavItemRow({
         />
         <span>{item.label}</span>
       </label>
-      <div className={styles.navRowToggle}>
+      {onEnabledChange && <div className={styles.navRowToggle}>
         <span className={styles.navRowToggleLabel}>
           {displayEnabled ? 'Enabled' : 'Disabled'}
         </span>
@@ -114,7 +115,7 @@ function NavItemRow({
           onChange={onEnabledChange}
           label={`${displayEnabled ? 'Disable' : 'Enable'} ${item.label}`}
         />
-      </div>
+      </div>}
     </div>
   );
 }
@@ -272,11 +273,10 @@ export default function AdminComponentsForm() {
                   label: 'Contact Us',
                   href: '',
                   visible: settings.registerButtonVisible,
-                  enabled: settings.registerButtonEnabled,
+                  enabled: true,
                 }}
                 indent={false}
                 onVisibleChange={(visible) => setField('registerButtonVisible', visible)}
-                onEnabledChange={(enabled) => setField('registerButtonEnabled', enabled)}
               />
             </div>
           </div>

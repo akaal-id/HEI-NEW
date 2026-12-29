@@ -222,7 +222,7 @@ export default function Hero({ slides = defaultHeroMedia }: HeroProps) {
                         {mediaItem.buttonDisabled ? (
                           <div
                             className={`${styles.slideLink} ${styles.slideLinkDisabled}`}
-                            aria-label={`${mediaItem.title} — registration coming soon`}
+                            aria-label={`${mediaItem.title} — coming soon`}
                           >
                             {slideContent}
                           </div>

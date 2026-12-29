@@ -100,7 +100,7 @@ export default function Countdown() {
 
       <div className={styles.buttonWrapper}>
         <Button href="#contact" variant="yellow">
-          Register as Exhibitor
+          Contact Us
         </Button>
       </div>
     </div>

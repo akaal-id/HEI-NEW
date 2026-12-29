@@ -14,7 +14,6 @@ import styles from './Navbar.module.css';
 interface NavbarProps {
   navMenu?: NavMenuItem[];
   registerButtonVisible?: boolean;
-  registerButtonEnabled?: boolean;
 }
 
 function isPathActive(pathname: string | null, href: string): boolean {
@@ -26,7 +25,6 @@ function isPathActive(pathname: string | null, href: string): boolean {
 export default function Navbar({
   navMenu = DEFAULT_NAV_MENU,
   registerButtonVisible = true,
-  registerButtonEnabled = true,
 }: NavbarProps) {
   const pathname = usePathname();
   const isArticlesPage = pathname === '/articles' || Boolean(pathname?.startsWith('/articles/'));
@@ -330,7 +328,6 @@ export default function Navbar({
           {visibleMenu.map(renderDesktopItem)}
 
           {registerButtonVisible && (
-            registerButtonEnabled ? (
               <Button
                 href="#contact"
                 variant="primary"
@@ -340,17 +337,6 @@ export default function Navbar({
               >
                 Contact Us
               </Button>
-            ) : (
-              <Button
-                variant="primary"
-                disabled
-                className={`${styles.menuItem} ${styles.registerButton} ${buttonStyles.disabled}`}
-                textClassName={`${styles.menuItemText} ${styles.registerButtonText}`}
-                iconClassName={styles.registerButtonIcon}
-              >
-                Contact Us
-              </Button>
-            )
           )}
         </div>
       </div>
@@ -394,7 +380,6 @@ export default function Navbar({
           {visibleMenu.map(renderMobileItem)}
 
           {registerButtonVisible && (
-            registerButtonEnabled ? (
               <Button
                 href="#contact"
                 variant="primary"
@@ -405,17 +390,6 @@ export default function Navbar({
               >
                 Contact Us
               </Button>
-            ) : (
-              <Button
-                variant="primary"
-                disabled
-                className={`${styles.mobileMenuItem} ${styles.mobileRegisterButton} ${buttonStyles.disabled}`}
-                textClassName={`${styles.mobileMenuItemText} ${styles.mobileRegisterButtonText}`}
-                iconClassName={styles.mobileRegisterButtonIcon}
-              >
-                Contact Us
-              </Button>
-            )
           )}
         </div>
       </div>

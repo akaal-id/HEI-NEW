@@ -72,7 +72,7 @@ export default function CtaSection() {
 
       <div className={styles.container}>
         <div className={styles.content}>
-          <span className={styles.eyebrow}>Reserve Your Seat</span>
+          <span className={styles.eyebrow}>Join the Conversation</span>
           <h2 className={styles.title}>
             Learn From the Voices{' '}
             <em className={styles.titleAccent}>Shaping the Halal Future</em>
