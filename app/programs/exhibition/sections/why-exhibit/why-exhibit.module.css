@@ -86,8 +86,8 @@
   transform: translateY(0);
 }
 
-@media (min-width: 901px) {
-  .whyCell:first-child {
+@media (min-width: 521px) and (max-width: 900px) {
+  .whyCell:last-child {
     grid-column: span 2;
   }
 }

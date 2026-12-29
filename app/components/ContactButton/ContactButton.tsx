@@ -40,12 +40,22 @@ export default function ContactButton({
     };
   }, []);
 
-  if (!isDesktop) return null;
-  if (!contactVisible && !guideVisible && !scheduleVisible) return null;
+  // Any link to #contact opens the contact modal. /register is matched because hero slides saved in the database may still use it.
+  useEffect(() => {
+    const openContact = (event: MouseEvent) => {
+      if (!(event.target as Element).closest('a[href$="#contact"], a[href^="/register"]')) return;
+      event.preventDefault();
+      setIsContactModalOpen(true);
+    };
+    document.addEventListener('click', openContact, true);
+    return () => document.removeEventListener('click', openContact, true);
+  }, []);
+
+  const showSideActions = isDesktop && (contactVisible || guideVisible || scheduleVisible);
 
   return (
     <>
-      <div className={styles.sideActions} aria-label="Quick actions">
+      {showSideActions && <div className={styles.sideActions} aria-label="Quick actions">
         {contactVisible && (
           <button
             type="button"
@@ -79,7 +89,7 @@ export default function ContactButton({
             <span className={styles.buttonText}>Schedule</span>
           </Link>
         )}
-      </div>
+      </div>}
 
       <ContactModal
         isOpen={isContactModalOpen}

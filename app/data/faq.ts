@@ -50,16 +50,11 @@ export const faqItems: FAQItem[] = [
   {
     id: 'register',
     question: 'How do I register for D-8 Halal Expo Indonesia 2026?',
-    answer: 'You can register for D-8 Halal Expo Indonesia 2026 through our official website. Different registration options are available for exhibitors, buyers, and general attendees.'
+    answer: 'Please contact our team by WhatsApp or email. We will help exhibitors, buyers, and general attendees with their registration.'
   },
   {
     id: 'media',
     question: 'Is media accreditation available?',
     answer: 'Yes, media accreditation is available for journalists and media professionals. Please contact our media relations team for more information.'
-  },
-  {
-    id: 'cultural-festival',
-    question: 'What is the Cultural Festival?',
-    answer: 'The Cultural Festival is a dedicated platform for showcasing the rich culture and heritage of the D-8 Nations, featuring traditional performances, art exhibitions, and cultural workshops.'
   }
 ];

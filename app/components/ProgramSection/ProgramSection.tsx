@@ -38,13 +38,6 @@ const programs: Program[] = [
     description: 'Insights from policymakers and industry leaders shaping the regulations of the global halal trade.',
     href: '/programs/hei-talk',
   },
-  {
-    id: 'culture-festival',
-    title: 'D-8 HEI Cultural Fest',
-    image: '/images/Programs/6-Culture Festival.png',
-    description: 'Celebrate the rich heritage of the D-8 nations through performances, art, and cultural showcases.',
-    href: '/programs/culture-festival',
-  },
 ];
 
 export default function ProgramSection() {

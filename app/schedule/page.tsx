@@ -6,19 +6,18 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Event Schedule | HEI 2026 - Halal Expo Indonesia',
   description:
-    'Full event schedule for D-8 Halal Expo Indonesia 2026 — HEI Talk sessions, Cultural Festival performances, and Business Matching across 8–12 July 2026 at Senayan Indoor Tennis Complex, Jakarta.',
+    'Full event schedule for D-8 Halal Expo Indonesia 2026 — HEI Talk sessions and Business Matching across 8–12 July 2026 at Senayan Indoor Tennis Complex, Jakarta.',
   keywords: [
     'HEI 2026 schedule',
     'Halal Expo Indonesia program',
     'D-8 Halal Expo agenda',
     'HEI Talk schedule',
-    'Cultural Festival HEI 2026',
     'Business Matching HEI',
   ],
   openGraph: {
     title: 'Event Schedule | HEI 2026 - Halal Expo Indonesia',
     description:
-      'Browse the full program for D-8 Halal Expo Indonesia 2026 — talks, cultural performances, and business sessions.',
+      'Browse the full program for D-8 Halal Expo Indonesia 2026 — talks and business sessions.',
     url: 'https://halalexpoindonesia.com/schedule',
   },
   alternates: {
@@ -48,7 +47,7 @@ export default function SchedulePage() {
             <span className={styles.heroTitleAccent}>D-8 Halal Expo Indonesia</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Explore the full program across HEI Talk, Cultural Festival, and Business Matching — 8 to 12 July 2026 at Senayan Indoor Tennis Complex, Jakarta.
+            Explore the full program across HEI Talk and Business Matching — 8 to 12 July 2026 at Senayan Indoor Tennis Complex, Jakarta.
           </p>
         </div>
       </section>

@@ -91,10 +91,10 @@ export default function Cta() {
             expand your business reach with us.
           </p>
           <a
-            href="/register/exhibitor"
+            href="#contact"
             className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.ctaButton}`}
           >
-            <span className={buttonStyles.text}>Secure Your Spot</span>
+            <span className={buttonStyles.text}>Contact Us</span>
             <div className={buttonStyles.iconContainer}>
               <ArrowUpRight className={buttonStyles.icon} />
             </div>

@@ -13,13 +13,9 @@ const D8HEITalk = dynamic(() => import('../components/ProgramDetailSection/D8HEI
   loading: () => <div style={{ minHeight: '400px' }}></div>,
 });
 
-const D8CultureFestival = dynamic(() => import('../components/ProgramDetailSection/D8CultureFestival'), {
-  loading: () => <div style={{ minHeight: '400px' }}></div>,
-});
-
 export const metadata: Metadata = {
   title: "Programs & Events | HEI 2026 - Halal Expo Indonesia",
-  description: "Explore comprehensive programs at HEI 2026 including exhibitions, business matching, D-8 HEI Talk, and cultural festivals. Join us in Jakarta, April 2026.",
+  description: "Explore comprehensive programs at HEI 2026 including exhibitions, business matching, and D-8 HEI Talk. Join us in Jakarta, April 2026.",
   keywords: [
     "HEI 2026 Programs",
     "Halal Expo Events",
@@ -27,12 +23,11 @@ export const metadata: Metadata = {
     "D-8 HEI Talk",
     "Halal Exhibition Programs",
     "Halal Business Conference",
-    "Halal Cultural Fest",
     "Halal Industry Summit"
   ],
   openGraph: {
     title: "Programs & Events | HEI 2026 - Halal Expo Indonesia",
-    description: "Explore comprehensive programs at HEI 2026 including exhibitions, business matching, and cultural festivals.",
+    description: "Explore comprehensive programs at HEI 2026 including exhibitions, business matching, and D-8 HEI Talk.",
     url: "https://halalexpoindonesia.com/programs",
   },
   alternates: {
@@ -46,7 +41,6 @@ export default function ProgramsPage() {
       <Exhibition />
       <BusinessMatching />
       <D8HEITalk />
-      <D8CultureFestival />
     </main>
   );
 }

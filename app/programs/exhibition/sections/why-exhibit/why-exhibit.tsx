@@ -16,10 +16,6 @@ const REASONS = [
     title: 'Thought Leadership & Industry Insights',
     description: 'with D-8 HEI Talk featuring world-renowned experts and innovators.',
   },
-  {
-    title: 'Cultural Diplomacy',
-    description: 'in the Cultural Fest, fostering international relations through heritage and culinary arts.',
-  },
 ];
 
 export default function WhyExhibitSection() {

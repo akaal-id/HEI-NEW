@@ -1,5 +1,5 @@
 // HEI 2026 (D8 Halal Expo Indonesia) — Event Schedule Data
-// Auto-generated from HEI_Program_rlsd.xlsx ("HEI TALK Agenda", "CulFest Agenda",
+// Auto-generated from HEI_Program_rlsd.xlsx ("HEI TALK Agenda",
 // "GRAND SCHEDULE" sheets) on 3 July 2026.
 //
 // IMPORTANT: This is the single source of truth for all schedule content on the site.
@@ -11,7 +11,6 @@
 
 export type ScheduleTrack =
   | "hei-talk"
-  | "cultural-festival"
   | "business-matching"
   // | "business-lounge"
   ;
@@ -26,7 +25,6 @@ export interface ScheduleItem {
   date: string;         // e.g. "8 July 2026"
   time: string;         // e.g. "13.00 - 15.00 WIB"
   performers: string[]; // speaker / performer / country / role — may be empty for open/unbooked slots
-  host?: string;         // cultural festival host/MC, when specified in the source
   status: ScheduleStatus;
 }
 
@@ -296,294 +294,6 @@ export const heiTalkSchedule: ScheduleItem[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// D8 HEI CULTURAL FESTIVAL — parsed from the "CulFest Agenda" sheet
-// ---------------------------------------------------------------------------
-export const culturalFestivalSchedule: ScheduleItem[] = [
-  {
-    "id": "cf-01",
-    "track": "cultural-festival",
-    "agendaName": "OPENING CEREMONY",
-    "day": "Wednesday",
-    "date": "8 July 2026",
-    "time": "09.00 - 10.30",
-    "performers": [
-      "TARI PIRING & TABUH GENDANG"
-    ],
-    "status": "to-be-confirmed",
-    "host": "MS. Nadira Livi"
-  },
-  {
-    "id": "cf-02",
-    "track": "cultural-festival",
-    "agendaName": "13.30 - 14.30 Tarian -Palestine (60')",
-    "day": "Wednesday",
-    "date": "8 July 2026",
-    "time": "13.30 - 14.00",
-    "performers": [
-      "PALESTINE EMBASSY"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-03",
-    "track": "cultural-festival",
-    "agendaName": "Kajian Ustadz - Fast Life, Slow Iman ?",
-    "day": "Wednesday",
-    "date": "8 July 2026",
-    "time": "16.00 - 17.30",
-    "performers": [
-      "HABIB ISA ALKAFF"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-04",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 5 - Open for Cultural Performance (D-8)",
-    "day": "Wednesday",
-    "date": "8 July 2026",
-    "time": "19.15 - 20.00",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-05",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 1 - Open For Cultural Performance (D-8)",
-    "day": "Thursday",
-    "date": "9 July 2026",
-    "time": "10.00 - 11.45",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-06",
-    "track": "cultural-festival",
-    "agendaName": "Kajian Ustadz",
-    "day": "Thursday",
-    "date": "9 July 2026",
-    "time": "13.00 - 14.30",
-    "performers": [
-      "Syekh Faris Baswedan"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-07",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 4",
-    "day": "Thursday",
-    "date": "9 July 2026",
-    "time": "16.00 - 16.15",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-08",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 5 - Culinary and cooking",
-    "day": "Thursday",
-    "date": "9 July 2026",
-    "time": "16.30 - 17.30",
-    "performers": [
-      "Iran - Cultural Counsellor of Embassy of I.R. of IRAN"
-    ],
-    "status": "confirmed",
-    "host": "MC"
-  },
-  {
-    "id": "cf-09",
-    "track": "cultural-festival",
-    "agendaName": "*YOUTH PROGRAM SIPALINGHI - D-8 Youth Perspective: Voices Beyond Borders",
-    "day": "Thursday",
-    "date": "9 July 2026",
-    "time": "18.45 - 20.00",
-    "performers": [
-      "Speakers 1. Astrid Nadya Rizqita, President of OIC Youth Indonesia 2. Amina Uuroj MA in Political Science student, Faculty of Social Science (FOSS) UIII from Pakistan 3. Eslam El-Sheikh, Master of Public Policy on Climate Change student, Faculty of Social Science (FOSS) UIII from Egypt"
-    ],
-    "status": "confirmed",
-    "host": "Rafliansyah, Founder of SiPalingHI! (Media & Academy)"
-  },
-  {
-    "id": "cf-10",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 1 - Open for Cultural Performance (D-8)",
-    "day": "Friday",
-    "date": "10 July 2026",
-    "time": "09.00 - 09.30",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-11",
-    "track": "cultural-festival",
-    "agendaName": "DELTA FOODS COOKING DEMO (90')",
-    "day": "Friday",
-    "date": "10 July 2026",
-    "time": "13.30 - 15.00",
-    "performers": [],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-12",
-    "track": "cultural-festival",
-    "agendaName": "16.00 - 16.15 Saman Performance — SESSION 5",
-    "day": "Friday",
-    "date": "10 July 2026",
-    "time": "16.00 - 17.30",
-    "performers": [
-      "SMAN 35"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-13",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 6 - Open for Cultural Performance (D-8)",
-    "day": "Friday",
-    "date": "10 July 2026",
-    "time": "19.15 - 20.00",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-14",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 1 - Proposing : Waste Management",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "09.00 - 10.30",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-15",
-    "track": "cultural-festival",
-    "agendaName": "Cooking Demo",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "10.30 – 12.00",
-    "performers": [
-      "kedai Nasi Lemak Waleed"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-16",
-    "track": "cultural-festival",
-    "agendaName": "Pakistan Fashion show",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "13.00 - 14.00",
-    "performers": [
-      "PAKISTAN EMBASSY"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-17",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 4",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "14.00 - 15.00",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-18",
-    "track": "cultural-festival",
-    "agendaName": "Angklung Srikandi Kemuning Lagu yg akan dibawakan : 1. Koyo Jogyakarta 2. Hujan Gerimis 3. Sayang 4. Kemuning — Tarian : 1. Mapadendang 2. Lancangkuning",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "16.00 - 17.45",
-    "performers": [
-      "KUL-IND"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-19",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 7 - RAMPAK BEDUG (TBC)",
-    "day": "Saturday",
-    "date": "11 July 2026",
-    "time": "19.15- 20.00",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-20",
-    "track": "cultural-festival",
-    "agendaName": "TALK SHOW - Tema : Women's Role in the Halal Economy Empowering Women to Drive Innovation, Inclusion, and Sustainable Growth",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "09.00 - 10.30",
-    "performers": [
-      "DR. Syifa Fauzia (90')"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-21",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 2 - Art and Crafts & Interactive Games - Open for Cultural Performance",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "10.30 - 12.00",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-22",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 3 - Interactive Games (15\")",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "13.00 – 14.30",
-    "performers": [],
-    "status": "to-be-confirmed"
-  },
-  {
-    "id": "cf-23",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 4 - TALK SHOW",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "14.30 – 15.00",
-    "performers": [
-      "JULEHA (75\")"
-    ],
-    "status": "to-be-confirmed",
-    "host": "KNEKS-HIPMI"
-  },
-  {
-    "id": "cf-24",
-    "track": "cultural-festival",
-    "agendaName": "Menggapai solusi dan rejeki yg halal dan mudah",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "16.00 - 17.45",
-    "performers": [
-      "Ustad Indra Firmansyah"
-    ],
-    "status": "confirmed"
-  },
-  {
-    "id": "cf-25",
-    "track": "cultural-festival",
-    "agendaName": "SESSION 7 - CLOSING",
-    "day": "Sunday",
-    "date": "12 July 2026",
-    "time": "19.15 - 20.00",
-    "performers": [
-      "Akustik bamboo percussion"
-    ],
-    "status": "to-be-confirmed"
-  }
-];
-
-// ---------------------------------------------------------------------------
 // BUSINESS MATCHING — derived from the "GRAND SCHEDULE" sheet (one flowing
 // session per day; the source sheet repeats the same label across every
 // time-slot row for the day, so this collapses that into a single day-span entry)
@@ -711,7 +421,7 @@ export const businessLoungeSchedule: ScheduleItem[] = [
 
 // ---------------------------------------------------------------------------
 // GRAND SCHEDULE — derived (not separately parsed) from the four arrays above,
-// so it can never drift out of sync with HEI Talk / Cultural Festival / Business
+// so it can never drift out of sync with HEI Talk / Business
 // Matching. Merge + sort chronologically by date then start time.
 // ---------------------------------------------------------------------------
 
@@ -725,7 +435,6 @@ function parseSortKey(item: ScheduleItem): number {
 
 export const grandSchedule: ScheduleItem[] = [
   ...heiTalkSchedule,
-  ...culturalFestivalSchedule,
   ...businessMatchingSchedule,
   // ...businessLoungeSchedule,
 ].sort((a, b) => parseSortKey(a) - parseSortKey(b));

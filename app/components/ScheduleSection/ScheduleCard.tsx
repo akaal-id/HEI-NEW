@@ -3,7 +3,6 @@ import styles from './ScheduleSection.module.css';
 
 const TRACK_LABELS: Record<ScheduleTrack, string> = {
   'hei-talk': 'Talk',
-  'cultural-festival': 'Cultural Festival',
   'business-matching': 'Business Matching',
   // 'business-lounge': 'Business Lounge',
 };
@@ -73,9 +72,6 @@ export default function ScheduleCard({
             </div>
           )}
 
-          {item.host && (
-            <p className={styles.cardHost}>Hosted by {item.host}</p>
-          )}
         </div>
       </div>
     </article>

@@ -269,7 +269,7 @@ export default function AdminComponentsForm() {
               <NavItemRow
                 item={{
                   key: 'register',
-                  label: 'Register Now',
+                  label: 'Contact Us',
                   href: '',
                   visible: settings.registerButtonVisible,
                   enabled: settings.registerButtonEnabled,

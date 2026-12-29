@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { Mail, Download, CheckCircle } from 'lucide-react';
 import styles from './BrochureSection.module.css';
 import Button from '../Button/Button';
-import { useGoogleForm } from '../../hooks/useGoogleForm';
+import { useEmailLead } from '../../hooks/useEmailLead';
 
 const BROCHURE_PDF = '/brochure/D8-HEI-2027-Brochure.pdf';
 const BROCHURE_PREVIEW = '/brochure/HEI-brochure-prev.jpg?v=2027';
@@ -25,7 +25,7 @@ export default function BrochureSection({
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const { email, setEmail, status, handleSubmit, resetForm } = useGoogleForm();
+  const { email, setEmail, status, handleSubmit, resetForm } = useEmailLead('brochure');
 
   useEffect(() => {
     const observer = new IntersectionObserver(

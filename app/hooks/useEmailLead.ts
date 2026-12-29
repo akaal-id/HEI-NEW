@@ -1,10 +1,8 @@
 import { useState } from 'react';
 
-const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfO7l875BGC0CMFDhbQRwtiQL6pgA-8vtK8uSaFkhr6fyK8Vw/formResponse';
-const EMAIL_ENTRY_ID = 'entry.77618089';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function useGoogleForm() {
+export function useEmailLead(source: 'brochure' | 'newsletter') {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
@@ -15,16 +13,13 @@ export function useGoogleForm() {
 
     setStatus('submitting');
 
-    const formData = new FormData();
-    formData.append(EMAIL_ENTRY_ID, trimmedEmail);
-
     try {
-      await fetch(GOOGLE_FORM_ACTION_URL, {
+      const response = await fetch('/api/email-leads', {
         method: 'POST',
-        mode: 'no-cors', // Essential for Google Forms
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmedEmail, source }),
       });
-      // Since no-cors returns opaque response, we assume success if no network error
+      if (!response.ok) throw new Error(`Failed to save email: ${response.status}`);
       setStatus('success');
       setEmail('');
     } catch (error) {
@@ -38,17 +33,5 @@ export function useGoogleForm() {
     setEmail('');
   };
 
-  return {
-    email,
-    setEmail,
-    status,
-    handleSubmit,
-    resetForm,
-  };
+  return { email, setEmail, status, handleSubmit, resetForm };
 }
-
-
-
-
-
-

@@ -349,11 +349,6 @@
   box-shadow: 0 0 0 1.5px rgba(15, 92, 92, 0.35);
 }
 
-.cardTrack_cultural-festival .cardDot {
-  background: var(--hei26-amber);
-  box-shadow: 0 0 0 1.5px rgba(242, 169, 0, 0.4);
-}
-
 .cardTrack_business-matching .cardDot {
   background: var(--hei26-coral);
   box-shadow: 0 0 0 1.5px rgba(226, 114, 91, 0.4);
@@ -479,11 +474,6 @@
 .track_hei-talk {
   background: rgba(15, 92, 92, 0.1);
   color: var(--hei26-dongkerblue);
-}
-
-.track_cultural-festival {
-  background: rgba(242, 169, 0, 0.15);
-  color: #8a6400;
 }
 
 .track_business-matching {

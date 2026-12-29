@@ -40,20 +40,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: '/programs/culture-festival/register/visitor',
-        destination: '/register/visitor',
-        permanent: true,
-      },
+      // Registration forms and the Cultural Festival were removed; old links go home.
+      ...[
+        '/register/:path*',
+        '/ots',
+        '/programs/hei-talk/register',
+        '/programs/culture-festival/:path*',
+      ].map((source) => ({ source, destination: '/', permanent: false })),
       {
         source: '/programs/investment',
         destination: '/programs',
         permanent: true,
-      },
-      {
-        source: '/programs/hei-talk/register',
-        destination: '/register/exhibitor', // talk.halalexpoindonesia.com is disabled for now
-        permanent: false,
       },
       {
         source: '/programs/business-matching',

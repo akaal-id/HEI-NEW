@@ -37,22 +37,8 @@ export const heroMedia: HeroMediaItem[] = [
     title: 'D-8 HEI 2026',
     date: '08-12 July 2026',
     location: 'Senayan Indoor Tennis Complex, Jakarta',
-    buttonLabel: 'Register Now',
-    buttonHref: '/register/exhibitor'
-  },
-  {
-    type: 'image',
-    src: '/hero/KV-culfest.jpg',
-    alt: 'Halal Expo Indonesia video-2',
-    duration: 12000,
-    contentKey: 'dhcf',
-    eyebrow: 'Join & Feel The Diversity at',
-    eyebrowDateTime: '2026-04',
-    title: 'D-8 HEI Cultural Festival',
-    date: '08-12 July 2026',
-    location: 'Senayan Indoor Tennis Complex, Jakarta',
-    buttonLabel: 'Register Your Booth Now',
-    buttonHref: '/register/exhibitor'
+    buttonLabel: 'Contact Us',
+    buttonHref: '#contact'
   },
   {
     type: 'image',
@@ -65,8 +51,8 @@ export const heroMedia: HeroMediaItem[] = [
     title: 'Talk with @Benakribo',
     date: '12 July 2026',
     location: 'Senayan Indoor Tennis Complex, Jakarta',
-    buttonLabel: 'Register Now',
-    buttonHref: '/register/exhibitor',
+    buttonLabel: 'Contact Us',
+    buttonHref: '#contact',
   },
   {
     type: 'image',
@@ -79,8 +65,8 @@ export const heroMedia: HeroMediaItem[] = [
     title: 'Youth Session',
     date: '08-12 July 2026',
     location: 'Senayan Indoor Tennis Complex, Jakarta',
-    buttonLabel: 'Register Now',
-    buttonHref: '/register/exhibitor',
+    buttonLabel: 'Contact Us',
+    buttonHref: '#contact',
   },
   {
     type: 'image',
@@ -93,7 +79,7 @@ export const heroMedia: HeroMediaItem[] = [
     title: 'Youth Session',
     date: '01 July 2026',
     location: 'Senayan Indoor Tennis Complex, Jakarta',
-    buttonLabel: 'Register Now',
-    buttonHref: '/register/exhibitor',
+    buttonLabel: 'Contact Us',
+    buttonHref: '#contact',
   }
 ];

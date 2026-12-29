@@ -53,7 +53,7 @@ export default function BusinessMatchingHome() {
             </div>
 
             <div className={styles.heroActions}>
-              <Button href="/register/exhibitor">Register Now</Button>
+              <Button href="#contact">Contact Us</Button>
               <Button href="#milestone" variant="secondary">Discover HEI</Button>
             </div>
           </div>
@@ -283,10 +283,10 @@ export default function BusinessMatchingHome() {
               <p>Sales@halalexpoindonesia.com · +62 895-4038-24515</p>
             </div>
             <Button
-              href="/register/exhibitor"
+              href="#contact"
               variant="yellow"
             >
-              Start Registration
+              Contact Us
             </Button>
           </div>
         </div>

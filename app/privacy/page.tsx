@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
         This Privacy Policy describes the types of information we collect, how we use it, with whom
         we may share it, and the choices available to you. By using{' '}
         <a href="https://halalexpoindonesia.com">halalexpoindonesia.com</a> (the &quot;Website&quot;)
-        or submitting any registration or inquiry form, you acknowledge that you have read and
+        or submitting any form, you acknowledge that you have read and
         understood this policy.
       </p>
 
@@ -78,13 +78,13 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>
           <strong>Registration data</strong> — when you register as a visitor, buyer, exhibitor, or
-          program participant (e.g., HEI Talk, Culture Festival), we may collect your name,
+          program participant (e.g., HEI Talk), we may collect your name,
           salutation, email address, phone number, country, company or organization name, and how
           you heard about the event.
         </li>
         <li>
           <strong>Newsletter subscription</strong> — when you subscribe to updates via our footer
-          form, we collect your email address.
+          form or request our brochure, we collect your email address.
         </li>
         <li>
           <strong>Contact and inquiry data</strong> — when you reach out to us via email, WhatsApp,
@@ -145,14 +145,10 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul>
         <li>
-          <strong>Google Forms</strong> — registration and newsletter submissions are processed
-          through Google Forms. Google&apos;s privacy practices are governed by{' '}
-          <a
-            href="https://policies.google.com/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google&apos;s Privacy Policy
+          <strong>Supabase</strong> — newsletter and brochure email addresses are stored in our
+          Supabase database. Supabase&apos;s privacy practices are governed by{' '}
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+            Supabase&apos;s Privacy Policy
           </a>
           .
         </li>

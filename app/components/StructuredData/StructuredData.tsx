@@ -64,14 +64,6 @@ export default function StructuredData() {
           url: 'https://skyconnection.co.id',
         },
         image: `${baseUrl}/icon/icon-d8hei.png`,
-        offers: {
-          '@type': 'Offer',
-          url: `${baseUrl}/register/exhibitor`,
-          price: '0',
-          priceCurrency: 'IDR',
-          availability: 'https://schema.org/InStock',
-          validFrom: '2026-09-21',
-        },
       }
     : null;
 
@@ -138,12 +130,6 @@ export default function StructuredData() {
             url: `${baseUrl}/programs/hei-talk`,
             position: 3,
           },
-          {
-            '@type': 'SiteNavigationElement',
-            name: 'D-8 HEI Cultural Fest',
-            url: `${baseUrl}/programs/culture-festival`,
-            position: 4,
-          },
         ],
       },
       {
@@ -157,12 +143,6 @@ export default function StructuredData() {
         name: 'Article & Media',
         url: `${baseUrl}/articles`,
         position: 5,
-      },
-      {
-        '@type': 'SiteNavigationElement',
-        name: 'Register',
-        url: `${baseUrl}/register/exhibitor`,
-        position: 6,
       },
     ],
   };

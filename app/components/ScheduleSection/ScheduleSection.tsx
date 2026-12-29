@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import {
   grandSchedule,
   heiTalkSchedule,
-  culturalFestivalSchedule,
   businessMatchingSchedule,
   // businessLoungeSchedule,
 } from '../../data/schedule';
@@ -15,7 +14,6 @@ import styles from './ScheduleSection.module.css';
 type ScheduleViewId =
   | 'grand'
   | 'hei-talk'
-  | 'cultural-festival'
   | 'business-matching'
   // | 'business-lounge'
   ;
@@ -30,12 +28,6 @@ interface ScheduleView {
 const SCHEDULE_VIEWS: ScheduleView[] = [
   { id: 'grand', label: 'Grand Schedule', items: grandSchedule, showTrack: true },
   { id: 'hei-talk', label: 'HEI Talk', items: heiTalkSchedule, showTrack: false },
-  {
-    id: 'cultural-festival',
-    label: 'Cultural Festival',
-    items: culturalFestivalSchedule,
-    showTrack: false,
-  },
   {
     id: 'business-matching',
     label: 'Business Matching',
@@ -102,7 +94,7 @@ export default function ScheduleSection() {
             Full Event Schedule
           </h2>
           <p className={styles.description}>
-            Browse sessions across HEI Talk, Cultural Festival, and Business Matching — or view everything in one timeline.
+            Browse sessions across HEI Talk and Business Matching — or view everything in one timeline.
           </p>
         </header>
 

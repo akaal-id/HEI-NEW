@@ -79,13 +79,6 @@ export const DEFAULT_NAV_MENU: NavMenuItem[] = [
         visible: true,
         enabled: true,
       },
-      {
-        key: 'programs-culture-festival',
-        label: 'D-8 HEI Cultural Fest',
-        href: '/programs/culture-festival',
-        visible: true,
-        enabled: true,
-      },
     ],
   },
   {

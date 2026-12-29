@@ -38,7 +38,14 @@ interface SiteSettingsRow {
 export function rowToSiteSettings(row: SiteSettingsRow): SiteSettings {
   return {
     navbarVisible: row.navbar_visible,
-    navMenu: row.nav_menu && row.nav_menu.length > 0 ? row.nav_menu : DEFAULT_NAV_MENU,
+    // Drops the removed Cultural Festival entry from menus saved before it was deleted.
+    navMenu:
+      row.nav_menu && row.nav_menu.length > 0
+        ? row.nav_menu.map((item) => ({
+            ...item,
+            children: item.children?.filter((child) => child.key !== 'programs-culture-festival'),
+          }))
+        : DEFAULT_NAV_MENU,
     registerButtonVisible: row.register_button_visible,
     registerButtonEnabled: row.register_button_enabled,
     sidebarContactVisible: row.sidebar_contact_visible,

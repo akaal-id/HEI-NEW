@@ -45,10 +45,10 @@ export default function CtaSection() {
 
         <div className={`${styles.callout} ${contentVisible ? styles.visible : ''}`}>
           <a
-            href="/register/exhibitor"
+            href="#contact"
             className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.ctaButton}`}
           >
-            <span className={buttonStyles.text}>Secure Your Space</span>
+            <span className={buttonStyles.text}>Contact Us</span>
             <div className={buttonStyles.iconContainer}>
               <ArrowUpRight className={buttonStyles.icon} />
             </div>

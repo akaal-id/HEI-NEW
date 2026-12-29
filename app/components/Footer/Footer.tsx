@@ -7,10 +7,10 @@ import { Mail, CheckCircle, Phone } from 'lucide-react';
 import Button from '../Button/Button';
 import { runAnimeReveal } from '../../lib/animeReveal';
 import styles from './Footer.module.css';
-import { useGoogleForm } from '../../hooks/useGoogleForm';
+import { useEmailLead } from '../../hooks/useEmailLead';
 
 export default function Footer() {
-  const { email, setEmail, status, handleSubmit, resetForm } = useGoogleForm();
+  const { email, setEmail, status, handleSubmit, resetForm } = useEmailLead('newsletter');
   const footerRef = useRef<HTMLElement>(null);
   const topSectionRef = useRef<HTMLDivElement>(null);
   const bottomSectionRef = useRef<HTMLDivElement>(null);
@@ -110,6 +110,11 @@ export default function Footer() {
                 >
                   {status === 'submitting' ? 'Sending...' : 'Subscribe'}
                 </Button>
+                {status === 'error' && (
+                  <p className={styles.successMessage} role="alert">
+                    Something went wrong. Please try again in a moment.
+                  </p>
+                )}
               </form>
             )}
           </div>

@@ -30,9 +30,6 @@ export default function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const isArticlesPage = pathname === '/articles' || Boolean(pathname?.startsWith('/articles/'));
-  const isCultureFestivalPage =
-    pathname === '/programs/culture-festival' ||
-    Boolean(pathname?.startsWith('/programs/culture-festival/'));
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isScrollingDown, setIsScrollingDown] = useState(false);
@@ -135,7 +132,7 @@ export default function Navbar({
   };
 
   const isHomePage = pathname === '/';
-  const showScrolledLogo = isScrolled || isHomePage || isArticlesPage || isCultureFestivalPage;
+  const showScrolledLogo = isScrolled || isHomePage || isArticlesPage;
 
   const visibleMenu = navMenu.filter((item) => item.visible);
 
@@ -335,13 +332,13 @@ export default function Navbar({
           {registerButtonVisible && (
             registerButtonEnabled ? (
               <Button
-                href="/register/exhibitor"
+                href="#contact"
                 variant="primary"
                 className={`${styles.menuItem} ${styles.registerButton}`}
                 textClassName={`${styles.menuItemText} ${styles.registerButtonText}`}
                 iconClassName={styles.registerButtonIcon}
               >
-                Register Now
+                Contact Us
               </Button>
             ) : (
               <Button
@@ -351,7 +348,7 @@ export default function Navbar({
                 textClassName={`${styles.menuItemText} ${styles.registerButtonText}`}
                 iconClassName={styles.registerButtonIcon}
               >
-                Register Now
+                Contact Us
               </Button>
             )
           )}
@@ -399,14 +396,14 @@ export default function Navbar({
           {registerButtonVisible && (
             registerButtonEnabled ? (
               <Button
-                href="/register/exhibitor"
+                href="#contact"
                 variant="primary"
                 className={`${styles.mobileMenuItem} ${styles.mobileRegisterButton}`}
                 textClassName={`${styles.mobileMenuItemText} ${styles.mobileRegisterButtonText}`}
                 iconClassName={styles.mobileRegisterButtonIcon}
                 onClick={closeMobileMenu}
               >
-                Register Now
+                Contact Us
               </Button>
             ) : (
               <Button
@@ -416,7 +413,7 @@ export default function Navbar({
                 textClassName={`${styles.mobileMenuItemText} ${styles.mobileRegisterButtonText}`}
                 iconClassName={styles.mobileRegisterButtonIcon}
               >
-                Register Now
+                Contact Us
               </Button>
             )
           )}

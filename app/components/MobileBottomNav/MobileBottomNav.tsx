@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, CalendarDays, ClipboardPen, Home } from 'lucide-react';
+import { BookOpen, CalendarDays, Home, Phone } from 'lucide-react';
 import styles from './MobileBottomNav.module.css';
 
 export default function MobileBottomNav() {
@@ -12,8 +12,6 @@ export default function MobileBottomNav() {
   const isGuide = pathname === '/guide' || Boolean(pathname?.startsWith('/guide/'));
   const isSchedule =
     pathname === '/schedule' || Boolean(pathname?.startsWith('/schedule/'));
-  const isRegister =
-    pathname === '/register' || Boolean(pathname?.startsWith('/register/'));
 
   return (
     <nav className={styles.nav} aria-label="Mobile navigation">
@@ -50,16 +48,12 @@ export default function MobileBottomNav() {
         <span className={styles.label}>Schedule</span>
       </Link>
 
-      <Link
-        href="/register/exhibitor"
-        className={`${styles.item} ${isRegister ? styles.itemActive : ''}`}
-        aria-current={isRegister ? 'page' : undefined}
-      >
+      <a href="#contact" className={styles.item}>
         <span className={styles.iconWrap} aria-hidden="true">
-          <ClipboardPen className={styles.icon} />
+          <Phone className={styles.icon} />
         </span>
-        <span className={styles.label}>Register</span>
-      </Link>
+        <span className={styles.label}>Contact</span>
+      </a>
     </nav>
   );
 }
