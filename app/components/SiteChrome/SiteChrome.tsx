@@ -6,6 +6,7 @@ import Footer from '../Footer/Footer';
 import MobileBottomNav from '../MobileBottomNav/MobileBottomNav';
 import ContactButton from '../ContactButton/ContactButton';
 import ScrollToTop from '../ScrollToTop/ScrollToTop';
+import SmoothScroll from '../SmoothScroll/SmoothScroll';
 import LoadingScreen from '../LoadingScreen/LoadingScreen';
 import type { SiteSettings } from '../../lib/siteSettings';
 
@@ -26,6 +27,7 @@ export default function SiteChrome({ children, settings }: SiteChromeProps) {
 
   return (
     <>
+      <SmoothScroll />
       <LoadingScreen />
       {settings.navbarVisible && (
         <Navbar

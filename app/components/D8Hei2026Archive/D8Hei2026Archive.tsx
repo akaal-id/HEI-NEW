@@ -59,7 +59,7 @@ export default function D8Hei2026Archive() {
 
   return (
     <>
-      <section className={styles.teaser}>
+      <section className={styles.teaser} id="archive">
         <div className={styles.teaserInner}>
           <span className={styles.eyebrow}>The Full 2026 Experience</span>
           <h2 className={styles.title}>See D-8 HEI 2026</h2>

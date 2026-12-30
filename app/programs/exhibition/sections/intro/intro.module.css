@@ -8,7 +8,7 @@
 
 /* Base B2B layout */
 .introInner {
-  max-width: 1440px;
+  max-width: var(--container-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;

@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+/* Page scroll lock: sidebar (data-menu-open) and modals (inline body overflow). */
+html[data-menu-open],
+html:has(body[style*="overflow: hidden"]) {
+  overflow: hidden;
 }
 
 :root {
@@ -18,6 +24,7 @@ html {
   /* Primary green/teal scale (depth shades) */
   --hei26-deepgreen: #0A3F3F;
   --hei26-forest: #0F5C5C;
+  --hei26-nightgreen: #042929;
 
   /* Accent — gold/amber (formalized from the existing yellow gradient) */
   --hei26-gold: #E6B800;
@@ -34,7 +41,7 @@ html {
   --hei26-sand: #F0E9DC;
 
   /* Layout */
-  --container-max: 1440px;
+  --container-max: 80rem;
   --container-pad: clamp(1rem, 4vw, 2.5rem);
 }
 

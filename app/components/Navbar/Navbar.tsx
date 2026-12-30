@@ -1,15 +1,28 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { ChevronDown, Menu, X, Phone } from 'lucide-react';
-import Button from '../Button/Button';
-import ContactModal from '../ContactModal/ContactModal';
+import { usePathname, useRouter } from 'next/navigation';
+import { ChevronDown } from 'lucide-react';
+import { useLenis } from 'lenis/react';
 import { DEFAULT_NAV_MENU, type NavMenuItem, type NavMenuLink } from '../../lib/navMenu';
-import buttonStyles from '../Button/Button.module.css';
 import styles from './Navbar.module.css';
+
+/** Home page sections, in page order. Each id must exist on the home page. */
+const HOME_SECTIONS = [
+  { id: 'business-matching-intro', label: 'Trade Floor' },
+  { id: 'business-matching', label: 'Business Matching' },
+  { id: 'milestone', label: 'Milestones' },
+  { id: 'audience', label: 'Exhibitor & Visitor' },
+  { id: 'packages', label: 'Booth Packages' },
+  { id: 'brochure', label: 'Brochure' },
+  { id: 'articles', label: 'Articles' },
+  { id: 'archive', label: 'HEI 2026 Archive' },
+];
+
+/** Lets the sidebar start sliding out, and the page unlock, before scrolling. */
+const SCROLL_DELAY_MS = 300;
 
 interface NavbarProps {
   navMenu?: NavMenuItem[];
@@ -27,292 +40,137 @@ export default function Navbar({
   registerButtonVisible = true,
 }: NavbarProps) {
   const pathname = usePathname();
-  const isArticlesPage = pathname === '/articles' || Boolean(pathname?.startsWith('/articles/'));
-  const [isScrolled, setIsScrolled] = useState(false);
+  const router = useRouter();
+  const lenis = useLenis();
+  const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [isScrollingDown, setIsScrollingDown] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
-  const lastScrollY = useRef(0);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [pendingSection, setPendingSection] = useState<string | null>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
+  // Slide away on scroll down, come back on scroll up.
   useEffect(() => {
-    // Initialize scroll position
-    lastScrollY.current = window.scrollY;
-
+    let lastY = window.scrollY;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      setIsScrolled(currentScrollY > 50);
-
-      // Menu shows by default when scrolled, only hides when actively scrolling down
-      if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
-        // Actively scrolling down past 50px - hide menu
-        setIsScrollingDown(true);
-      } else {
-        // Scrolling up, at top, or no movement - show menu
-        setIsScrollingDown(false);
-      }
-
-      lastScrollY.current = currentScrollY;
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 4) return;
+      setIsHidden(y > lastY && y > 80);
+      lastY = y;
     };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsHidden(entry.isIntersecting);
-      },
-      { threshold: 0, rootMargin: '0px 0px -720px 0px' }
-    );
-
-    const footer = document.querySelector('footer');
-    if (footer) {
-      observer.observe(footer);
-    }
-
-    window.addEventListener('scroll', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (footer) {
-        observer.unobserve(footer);
-      }
-    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close dropdowns when clicking outside
+  // Lock page scroll while the sidebar is open (rule in globals.css); Esc closes it.
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as HTMLElement;
-      if (
-        !target.closest(`.${styles.menuItemWithDropdown}`) &&
-        !target.closest(`.${styles.mobileMenuItemWithDropdown}`)
-      ) {
-        setOpenDropdown(null);
-        setOpenMobileDropdown(null);
-      }
+    if (!isOpen) return;
+    const root = document.documentElement;
+    root.setAttribute('data-menu-open', '');
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
     };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      root.removeAttribute('data-menu-open');
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [isOpen]);
 
-    if (openDropdown || openMobileDropdown) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => {
-        document.removeEventListener('mousedown', handleClickOutside);
-      };
-    }
-  }, [openDropdown, openMobileDropdown]);
+  // Runs once the home page is showing, so it also works for sections picked from another page.
+  useEffect(() => {
+    if (!pendingSection || pathname !== '/') return;
+    const timer = setTimeout(() => {
+      const target = document.getElementById(pendingSection);
+      if (target) {
+        if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+        else target.scrollIntoView();
+      }
+      setPendingSection(null);
+    }, SCROLL_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [pendingSection, pathname, lenis]);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+  const close = () => setIsOpen(false);
+
+  const goToSection = (event: React.MouseEvent, id: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    close();
+    setPendingSection(id);
+    if (pathname !== '/') router.push('/');
   };
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
-
-  const toggleContactModal = () => {
-    setIsContactModalOpen(!isContactModalOpen);
-    if (isMobileMenuOpen) {
-      setIsMobileMenuOpen(false);
-    }
-  };
-
-  const toggleDropdown = (menu: string) => {
-    setOpenDropdown(openDropdown === menu ? null : menu);
-  };
-
-  const toggleMobileDropdown = (menu: string) => {
-    setOpenMobileDropdown(openMobileDropdown === menu ? null : menu);
-  };
-
-  const closeDropdowns = () => {
-    setOpenDropdown(null);
-    setOpenMobileDropdown(null);
-  };
-
-  const isHomePage = pathname === '/';
-  const showScrolledLogo = isScrolled || isHomePage || isArticlesPage;
-
-  const visibleMenu = navMenu.filter((item) => item.visible);
-
-  const renderDesktopChild = (child: NavMenuLink, parentEnabled: boolean) => {
-    if (!child.visible) return null;
-
-    if (!child.enabled || !parentEnabled) {
-      return (
-        <button
-          key={child.key}
-          type="button"
-          className={`${styles.dropdownItem} ${styles.dropdownItemDisabled}`}
-          disabled
-        >
-          {child.label}
-        </button>
-      );
-    }
-
-    return (
+  const renderLink = (item: NavMenuLink, className: string, parentEnabled = true) =>
+    item.enabled && parentEnabled ? (
       <Link
-        key={child.key}
-        href={child.href}
-        className={styles.dropdownItem}
-        onClick={closeDropdowns}
-      >
-        {child.label}
-      </Link>
-    );
-  };
-
-  const renderDesktopItem = (item: NavMenuItem) => {
-    const isActive = isPathActive(pathname, item.href);
-
-    if (item.children && item.children.length > 0) {
-      const isOpen = openDropdown === item.key;
-      return (
-        <div key={item.key} className={styles.menuItemWithDropdown}>
-          <Button
-            href={item.href}
-            variant="secondary"
-            className={`${styles.menuItem} ${isActive ? styles.menuItemActive : ''} ${isOpen ? styles.menuItemDropdownOpen : ''} ${!item.enabled ? styles.menuItemDisabled : ''}`}
-            textClassName={styles.menuItemText}
-            iconClassName={styles.menuItemIcon}
-            icon={ChevronDown}
-            onClick={(e?: React.MouseEvent) => {
-              e?.preventDefault();
-              toggleDropdown(item.key);
-            }}
-          >
-            {item.label}
-          </Button>
-          {isOpen && (
-            <div className={styles.dropdown}>
-              {item.children.map((child) => renderDesktopChild(child, item.enabled))}
-            </div>
-          )}
-        </div>
-      );
-    }
-
-    if (!item.enabled) {
-      return (
-        <Button
-          key={item.key}
-          variant="tertiary"
-          disabled
-          className={`${styles.menuItem} ${buttonStyles.disabled}`}
-          textClassName={styles.menuItemText}
-          icon={undefined}
-        >
-          {item.label}
-        </Button>
-      );
-    }
-
-    return (
-      <Button
-        key={item.key}
         href={item.href}
-        variant="tertiary"
-        className={`${styles.menuItem} ${isActive ? styles.menuItemActive : ''}`}
-        textClassName={styles.menuItemText}
-        icon={undefined}
+        className={className}
+        aria-current={isPathActive(pathname, item.href) ? 'page' : undefined}
+        onClick={close}
       >
         {item.label}
-      </Button>
-    );
-  };
-
-  const renderMobileChild = (child: NavMenuLink, parentEnabled: boolean) => {
-    if (!child.visible) return null;
-
-    if (!child.enabled || !parentEnabled) {
-      return (
-        <button
-          key={child.key}
-          type="button"
-          className={`${styles.mobileSubmenuItem} ${styles.mobileSubmenuItemDisabled}`}
-          disabled
-        >
-          {child.label}
-        </button>
-      );
-    }
-
-    return (
-      <Link
-        key={child.key}
-        href={child.href}
-        className={styles.mobileSubmenuItem}
-        onClick={closeMobileMenu}
-      >
-        {child.label}
       </Link>
+    ) : (
+      <span className={`${className} ${styles.disabled}`} aria-disabled="true">
+        {item.label}
+      </span>
     );
-  };
 
-  const renderMobileItem = (item: NavMenuItem) => {
-    const isActive = isPathActive(pathname, item.href);
+  const renderPageItem = (item: NavMenuItem) => {
+    const children = item.children?.filter((child) => child.visible) ?? [];
+    if (children.length === 0) return <li key={item.key}>{renderLink(item, styles.link)}</li>;
 
-    if (item.children && item.children.length > 0) {
-      const isOpen = openMobileDropdown === item.key;
-      return (
-        <div key={item.key} className={styles.mobileMenuItemWithDropdown}>
-          <Button
-            href={item.href}
-            variant="secondary"
-            className={`${styles.mobileMenuItem} ${isActive ? styles.mobileMenuItemActive : ''} ${isOpen ? styles.mobileMenuItemDropdownOpen : ''} ${!item.enabled ? styles.menuItemDisabled : ''}`}
-            textClassName={styles.mobileMenuItemText}
-            iconClassName={styles.mobileMenuItemIcon}
-            icon={ChevronDown}
-            onClick={(e?: React.MouseEvent) => {
-              e?.preventDefault();
-              toggleMobileDropdown(item.key);
-            }}
-          >
-            {item.label}
-          </Button>
-          <div className={`${styles.mobileSubmenu} ${isOpen ? styles.mobileSubmenuOpen : ''}`}>
-            {item.children.map((child) => renderMobileChild(child, item.enabled))}
-          </div>
-        </div>
-      );
-    }
-
-    if (!item.enabled) {
-      return (
-        <Button
-          key={item.key}
-          variant="tertiary"
-          disabled
-          className={`${styles.mobileMenuItem} ${buttonStyles.disabled}`}
-          textClassName={styles.mobileMenuItemText}
-          icon={undefined}
+    const expanded = openGroup === item.key;
+    return (
+      <li key={item.key}>
+        <button
+          type="button"
+          className={`${styles.link} ${styles.groupToggle}`}
+          aria-expanded={expanded}
+          aria-controls={`nav-group-${item.key}`}
+          onClick={() => setOpenGroup(expanded ? null : item.key)}
         >
           {item.label}
-        </Button>
-      );
-    }
-
-    return (
-      <Button
-        key={item.key}
-        href={item.href}
-        variant="tertiary"
-        className={`${styles.mobileMenuItem} ${isActive ? styles.mobileMenuItemActive : ''}`}
-        textClassName={styles.mobileMenuItemText}
-        icon={undefined}
-        onClick={closeMobileMenu}
-      >
-        {item.label}
-      </Button>
+          <ChevronDown className={styles.chevron} aria-hidden="true" />
+        </button>
+        <div
+          id={`nav-group-${item.key}`}
+          className={`${styles.group} ${expanded ? styles.groupOpen : ''}`}
+          inert={!expanded}
+        >
+          <ul className={styles.groupList}>
+            {children.map((child) => (
+              <li key={child.key}>{renderLink(child, styles.subLink, item.enabled)}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
     );
   };
 
   return (
-    <nav className={`${styles.navbar} ${showScrolledLogo ? styles.scrolled : ''} ${isHidden ? styles.hidden : ''}`}>
-      {/* Desktop Navbar */}
-      <div className={styles.navbarContent}>
-        <div className={`${styles.logoContainer} ${showScrolledLogo ? styles.logoContainerScrolled : ''}`}>
-          <Link href="/" className={styles.logoLink}>
+    <>
+      <header
+        className={`${styles.navbar} ${isOpen ? styles.open : ''} ${isHidden && !isOpen ? styles.hidden : ''}`}
+        onFocus={() => setIsHidden(false)}
+      >
+        <div className={styles.bar}>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={styles.toggle}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="site-sidebar"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            <span className={styles.strip} />
+            <span className={styles.strip} />
+          </button>
+
+          <Link href="/" className={styles.logoLink} onClick={close}>
             <Image
               src="/icon/D8 HEI Logo Long.svg"
               alt="D-8 Halal Expo Indonesia 2027"
@@ -322,79 +180,39 @@ export default function Navbar({
               priority
             />
           </Link>
-        </div>
-
-        <div className={`${styles.menuContainer} ${isScrollingDown ? styles.menuHidden : ''}`}>
-          {visibleMenu.map(renderDesktopItem)}
 
           {registerButtonVisible && (
-              <Button
-                href="#contact"
-                variant="primary"
-                className={`${styles.menuItem} ${styles.registerButton}`}
-                textClassName={`${styles.menuItemText} ${styles.registerButtonText}`}
-                iconClassName={styles.registerButtonIcon}
-              >
-                Contact Us
-              </Button>
+            <a href="#contact" className={styles.cta} onClick={close}>
+              Contact Us
+            </a>
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Navbar */}
-      <div className={styles.mobileNavbar}>
-        <div className={`${styles.mobileNavbarContainer} ${isScrollingDown ? styles.mobileNavbarHidden : ''}`}>
-          <Link href="/" className={styles.mobileLogoLink} onClick={closeMobileMenu}>
-            <Image
-              src="/icon/D8 HEI Logo Long.svg"
-              alt="D-8 Halal Expo Indonesia 2027"
-              width={150}
-              height={45}
-              className={styles.mobileLogo}
-              priority
-            />
-          </Link>
-          <div className={styles.mobileActionButtons}>
-            <button
-              className={styles.mobileContactButton}
-              onClick={toggleContactModal}
-              aria-label="Contact us"
-            >
-              <Phone className={styles.mobileContactIcon} />
-            </button>
-            <button
-              className={styles.mobileMenuButton}
-              onClick={toggleMobileMenu}
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className={styles.mobileMenuIcon} />
-              ) : (
-                <Menu className={styles.mobileMenuIcon} />
-              )}
-            </button>
-          </div>
-        </div>
+      <div className={`${styles.backdrop} ${isOpen ? styles.backdropOpen : ''}`} onClick={close} />
 
-        <div className={`${styles.mobileMenu} ${isMobileMenuOpen ? styles.mobileMenuOpen : ''}`}>
-          {visibleMenu.map(renderMobileItem)}
+      <nav
+        id="site-sidebar"
+        className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ''}`}
+        aria-label="Main menu"
+        inert={!isOpen}
+      >
+        <p className={styles.eyebrow}>Page</p>
+        <ul className={styles.list}>
+          {navMenu.filter((item) => item.visible).map(renderPageItem)}
+        </ul>
 
-          {registerButtonVisible && (
-              <Button
-                href="#contact"
-                variant="primary"
-                className={`${styles.mobileMenuItem} ${styles.mobileRegisterButton}`}
-                textClassName={`${styles.mobileMenuItemText} ${styles.mobileRegisterButtonText}`}
-                iconClassName={styles.mobileRegisterButtonIcon}
-                onClick={closeMobileMenu}
-              >
-                Contact Us
-              </Button>
-          )}
-        </div>
-      </div>
-
-      <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
-    </nav>
+        <p className={styles.eyebrow}>Section</p>
+        <ul className={styles.list}>
+          {HOME_SECTIONS.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`/#${id}`} className={styles.link} onClick={(event) => goToSection(event, id)}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   );
 }

@@ -9,7 +9,7 @@
 }
 
 .container {
-  max-width: 1152px;
+  max-width: var(--container-max);
   margin: 0 auto;
   display: flex;
   flex-direction: column;

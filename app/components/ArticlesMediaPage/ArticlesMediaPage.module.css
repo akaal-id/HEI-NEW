@@ -24,7 +24,7 @@
 }
 
 .container {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
   margin-top: 6rem;
   display: flex;
@@ -491,7 +491,7 @@
 }
 
 .galleryModalContent {
-  max-width: 1400px;
+  max-width: var(--container-max);
   margin: 0 auto;
   background: transparent;
   border-radius: 16px;
