@@ -142,7 +142,7 @@ export default function Hero() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}>D-8 Halal Expo Indonesia 2027</p>
           <h1 className={styles.headline}>
-            Where Halal <span>Meets the World</span>
+            Where Halal{' '}<span>Meets the World</span>
           </h1>
           <div className={styles.info}>
             <p>
@@ -152,7 +152,7 @@ export default function Hero() {
             <ul className={styles.details}>
               <li>
                 <CalendarDays aria-hidden="true" />
-                <span><strong>13–17 <span>October 2027</span></strong>Five days of opportunity</span>
+                <span><strong>13–17{' '}<span>October 2027</span></strong>Five days of opportunity</span>
               </li>
               <li>
                 <MapPin aria-hidden="true" />
@@ -183,7 +183,7 @@ export default function Hero() {
           <div ref={themeRef} className={styles.theme}>
             <p className={styles.themeEyebrow}>2027 Theme</p>
             <h2 className={styles.themeTitle}>
-              <span>Strengthening <b>D-8</b> Economy Halal Ecosystem</span>{' '}
+              <span>Strengthening{' '}<b>D-8</b>{' '}Economy Halal Ecosystem</span>{' '}
               <span>Through Global Market Digitalization</span>
             </h2>
             <div className={styles.themeCta}>

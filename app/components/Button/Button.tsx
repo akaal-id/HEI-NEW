@@ -38,7 +38,8 @@ export default function Button({
 
   const content = (
     <>
-      {children}
+      {/* In its own element, or Google Translate keeps showing the old text when it changes. */}
+      <span>{children}</span>
       {(variant === 'primary' || variant === 'yellow') && (
         <svg className={styles.arrow} viewBox="0 0 16 16" aria-hidden="true">
           <path className={styles.line} d="M11 8H-2" />

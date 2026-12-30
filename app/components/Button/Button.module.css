@@ -98,6 +98,18 @@
   text-decoration-color: currentColor;
 }
 
+/* Translations can be too long for one line on a phone. */
+:global(html[data-language]) .button {
+  height: auto;
+  min-height: 3rem;
+  text-align: center;
+  white-space: normal;
+}
+
+:global(html[data-language]) .sm {
+  min-height: 2.625rem;
+}
+
 /* Chevron at rest. On hover it moves right while the line grows out of its corner (11, 8). */
 .arrow {
   flex: none;

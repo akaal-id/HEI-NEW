@@ -8,6 +8,7 @@ import { ChevronDown } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 import { DEFAULT_NAV_MENU, type NavMenuItem, type NavMenuLink } from '../../lib/navMenu';
 import Button from '../Button/Button';
+import LanguageSwitcher, { useLanguage } from '../LanguageSwitcher/LanguageSwitcher';
 import { openPage } from '../LoadingScreen/usePageLoader';
 import styles from './Navbar.module.css';
 
@@ -47,6 +48,7 @@ export default function Navbar({
   const pathname = usePathname();
   const router = useRouter();
   const lenis = useLenis();
+  const language = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -205,11 +207,15 @@ export default function Navbar({
             />
           </Link>
 
-          {registerButtonVisible && (
-            <Button href="#contact" size="sm" onDark={isOpen} className={styles.cta} onClick={close}>
-              Contact Us
-            </Button>
-          )}
+          <div className={styles.actions}>
+            <LanguageSwitcher className={styles.language} />
+            {registerButtonVisible && (
+              /* Its own short translations: Google's can be too long to fit beside the centred logo. */
+              <Button href="#contact" size="sm" onDark={isOpen} className={`notranslate ${styles.cta}`} onClick={close}>
+                {language.contact}
+              </Button>
+            )}
+          </div>
         </div>
       </header>
 

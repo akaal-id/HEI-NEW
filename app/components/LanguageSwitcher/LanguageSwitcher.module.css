@@ -1,0 +1,104 @@
+.root {
+  position: relative;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.625rem;
+  padding-inline: 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+/* The ring keeps white flags visible on white. */
+.flag {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(10, 63, 63, 0.18);
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 12rem;
+  padding: 0.375rem;
+  border: 1px solid rgba(10, 63, 63, 0.14);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--hei26-deepgreen);
+  box-shadow: 0 1rem 2.5rem rgba(4, 41, 41, 0.16);
+  animation: open 0.18s ease-out;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: #eaf5f3;
+}
+
+.menu [aria-current] {
+  font-weight: 600;
+}
+
+.menu span {
+  flex: 1;
+  text-align: left;
+}
+
+.menu svg {
+  width: 1rem;
+  height: 1rem;
+  color: #00857f;
+}
+
+/* Beside the menu button, on the left. */
+@media (max-width: 48rem) {
+  .button {
+    gap: 0.25rem;
+    height: 2.75rem;
+    padding-inline: 0.375rem;
+    font-size: 0.75rem;
+  }
+
+  .menu {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+}

@@ -81,7 +81,7 @@ export default function BrochureSection({
         <div ref={headerRef} className={styles.header}>
           <span className={styles.eyebrow}>BROCHURE</span>
           <Heading className={styles.title}>
-            Get the official <em>D-8 HEI 2027</em> Brochure
+            Get the official{' '}<em>D-8 HEI 2027</em>{' '}Brochure
           </Heading>
           <p className={styles.description}>
             {isPreview

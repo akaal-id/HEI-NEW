@@ -213,7 +213,7 @@ export default function CarouselSection() {
         <div className={styles.header}>
           <span className={styles.eyebrow}>The Atmosphere</span>
           <h3 className={styles.title}>
-            Step Inside <em>the Forum</em>
+            Step Inside{' '}<em>the Forum</em>
           </h3>
           <p className={styles.lead}>
             Keynote stages, packed panels, and the conversations in between—a glimpse

@@ -105,7 +105,7 @@ export default function Organizer() {
             <h2 className={styles.profileHeadline}>
               A Decade of
               <br />
-              Delivering <em>Impactful</em>
+              Delivering{' '}<em>Impactful</em>
               <br />
               Events
             </h2>

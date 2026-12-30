@@ -136,7 +136,7 @@ export default function LineupSection() {
         <div className={styles.header}>
           <span className={styles.eyebrow}>Program Lineup</span>
           <h3 className={styles.title}>
-            Four Programs. <em>One Stage.</em>
+            Four Programs.{' '}<em>One Stage.</em>
           </h3>
           <p className={styles.lead}>
             From ministerial keynotes to the next generation of halal founders, every

@@ -55,7 +55,7 @@ export default function AboutSection() {
           <div className={styles.introStatement}>
             <span className={styles.introLabel}>Business Matching Program</span>
             <h2 className={styles.introHeadline}>
-              Where <em>Strategic</em> Connections{' '}
+              Where{' '}<em>Strategic</em>{' '}Connections{' '}
               <br />
               Become Deals
             </h2>

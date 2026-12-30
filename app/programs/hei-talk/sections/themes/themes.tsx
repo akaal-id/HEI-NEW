@@ -102,7 +102,7 @@ export default function ThemesSection() {
         <div className={styles.header}>
           <span className={styles.eyebrow}>Featured Themes</span>
           <h3 className={styles.title}>
-            The Conversations That <em>Matter Most</em>
+            The Conversations That{' '}<em>Matter Most</em>
           </h3>
           <p className={styles.lead}>
             Every session is curated around the forces reshaping the halal economy—so

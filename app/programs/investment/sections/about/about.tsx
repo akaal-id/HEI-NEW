@@ -55,7 +55,7 @@ export default function AboutSection() {
           <div className={styles.introStatement}>
             <span className={styles.introLabel}>Investment Matchmaking Program</span>
             <h2 className={styles.introHeadline}>
-              Connecting <em>Capital</em>
+              Connecting{' '}<em>Capital</em>
               <br />
               with Visionary Ventures
             </h2>

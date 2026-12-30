@@ -111,7 +111,7 @@ export default function AboutSection() {
             </span>
             <span className={styles.headlineLine}>
               <span>
-                <em>Shape</em> the Halal Economy
+                <em>Shape</em>{' '}the Halal Economy
               </span>
             </span>
           </h2>

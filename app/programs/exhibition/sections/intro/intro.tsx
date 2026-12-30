@@ -18,7 +18,7 @@ export default function IntroSection() {
           <span className={styles.introLabel}>The B2B Engine</span>
           <h2 className={styles.introHeadline}>
             Global Platform for<br />
-            <em>Halal Diplomacy</em> & Economic Growth
+            <em>Halal Diplomacy</em>{' '}& Economic Growth
           </h2>
         </div>
 

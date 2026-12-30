@@ -126,7 +126,7 @@ export default function FlowSection() {
         <div className={styles.header}>
           <span className={styles.eyebrow}>The Experience</span>
           <h3 className={styles.title}>
-            How a Session <em>Unfolds</em>
+            How a Session{' '}<em>Unfolds</em>
           </h3>
           <p className={styles.lead}>
             A carefully paced format that balances big-picture vision with hands-on

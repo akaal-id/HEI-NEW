@@ -96,3 +96,34 @@ h4 {
   margin-inline: auto;
   padding-inline: var(--page-edge);
 }
+
+/* Google Translate (LanguageSwitcher): hides its toolbar and hover popups, and the room it makes for them. */
+body > .skiptranslate,
+iframe.skiptranslate,
+#goog-gt-tt {
+  display: none !important;
+}
+
+html[data-language] body {
+  top: 0 !important;
+}
+
+html[data-language] font {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Arabic and Persian: texts read from the right, while the page layout and the navbar never mirror. */
+html:is([data-language='ar'], [data-language='fa']) :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, label, blockquote):not(nav *, .notranslate *) {
+  direction: rtl;
+}
+
+/* No single character left on the last line. */
+html[data-language='zh-CN'] :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* Spacing would pull the joined letters apart. */
+html:is([data-language='ar'], [data-language='fa']) * {
+  letter-spacing: 0 !important;
+}

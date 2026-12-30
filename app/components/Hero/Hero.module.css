@@ -78,6 +78,14 @@
   white-space: nowrap;
 }
 
+/* Translations can be much longer than the English line it is sized for. */
+:global(html[data-language]) .headline {
+  font-size: min(5.4vw, 4rem);
+  line-height: 1.25;
+  white-space: normal;
+  text-wrap: balance;
+}
+
 /* The highlighted half of the headline and of the theme. */
 .headline span,
 .themeTitle span + span {
@@ -338,6 +346,10 @@
 
   .headline {
     font-size: 10.5vw;
+  }
+
+  :global(html[data-language]) .headline {
+    font-size: 8.5vw;
   }
 
   .headline span {

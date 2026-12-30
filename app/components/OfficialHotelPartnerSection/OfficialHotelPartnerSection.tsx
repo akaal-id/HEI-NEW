@@ -80,7 +80,7 @@ export default function OfficialHotelPartnerSection() {
             Official Hotel Partner
           </span>
           <h2 id="official-hotel-partners-title" className={styles.title}>
-            <em>Discount Room Rates</em> For Our Delegates
+            <em>Discount Room Rates</em>{' '}For Our Delegates
           </h2>
           <p className={styles.description}>
             Exclusive room rates for all exhibitors, buyers, and visitors at D-8 Halal Expo

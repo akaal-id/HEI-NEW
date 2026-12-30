@@ -7,11 +7,13 @@ import {
   Sparkles, Store, Truck, Users, Utensils, Wallet, type LucideIcon,
 } from 'lucide-react';
 import Button from '../Button/Button';
+import Dropdown, { type DropdownOption } from './Dropdown';
 import {
-  DIAL_CODES, FIELDS, isValid, REVIEW_LABELS, SALUTATIONS, STEPS, UI,
+  FIELDS, isValid, REVIEW_LABELS, SALUTATIONS, STEPS, UI,
   type Answers, type Field, type Step,
 } from '../../data/exhibitorWizard';
-import { siteLocale, type LocalText } from '../../lib/locale';
+import { COUNTRIES, countryLabel, D8_MEMBERS } from '../../data/countries';
+import { siteLanguage, type LocalText } from '../../lib/locale';
 import styles from './ExhibitorWizard.module.css';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -65,7 +67,7 @@ export default function ExhibitorWizard() {
 }
 
 function Wizard() {
-  const locale = siteLocale();
+  const locale = siteLanguage();
   const [draft] = useState(() => read<Draft>(DRAFT_KEY));
   /** The offer email links here with the category already chosen. */
   const [category] = useState(() => new URLSearchParams(window.location.search).get('category')?.trim().slice(0, 200));
@@ -92,6 +94,20 @@ function Wizard() {
   const t = (text: LocalText) => fill(text[locale]);
   const title = (text: LocalText) =>
     text[locale].split('*').map((part, index) => (index % 2 ? <span key={index}>{fill(part)}</span> : fill(part)));
+
+  const [countries] = useState<DropdownOption[]>(() => {
+    const rank = (iso: string) => (D8_MEMBERS.includes(iso) ? D8_MEMBERS.indexOf(iso) : D8_MEMBERS.length);
+    return COUNTRIES
+      .map((country) => ({
+        rank: rank(country.iso),
+        key: country.name,
+        label: countryLabel(country, locale),
+        note: country.dial,
+        search: `${country.name} ${country.alias ?? ''}`,
+        group: t(D8_MEMBERS.includes(country.iso) ? UI.d8Members : UI.allCountries),
+      }))
+      .sort((a, b) => a.rank - b.rank || a.label.localeCompare(b.label, locale));
+  });
 
   const current = STEPS[step] as Step | undefined;
 
@@ -130,12 +146,14 @@ function Wizard() {
     setIsEditing(false);
   };
 
-  const setAnswer = (field: Field, value: string) =>
+  const setAnswer = (field: Field, value: string) => {
+    const dial = field === 'country' && COUNTRIES.find((country) => country.name === value)?.dial;
     setAnswers((previous) => ({
       ...previous,
       [field]: value,
-      ...(field === 'country' && DIAL_CODES[value] ? { countryCode: DIAL_CODES[value] } : {}),
+      ...(dial ? { countryCode: dial } : {}),
     }));
+  };
 
   const pick = (field: Field, value: string) => {
     setAnswer(field, value);
@@ -191,7 +209,12 @@ function Wizard() {
       const salutation = SALUTATIONS.find((entry) => entry.value === answers.salutation);
       return `${salutation ? t(salutation.label) : ''} ${answers.fullName}`.trim();
     }
-    if (item.id === 'contact') return `${answers.email}\n${answers.countryCode} ${answers.mobileNumber}`;
+    if (item.id === 'country') {
+      const country = COUNTRIES.find((entry) => entry.name === answers.country);
+      return country ? countryLabel(country, locale) : answers.country;
+    }
+    // The invisible marks keep the + in front in Arabic and Persian.
+    if (item.id === 'contact') return `${answers.email}\n\u2066${answers.countryCode} ${answers.mobileNumber}\u2069`;
     return stepFields(item).map((field) => answers[field]).join(' ');
   };
 
@@ -231,17 +254,11 @@ function Wizard() {
                 data-focus
                 value={answers[item.choice.field]}
                 maxLength={200}
-                list={item.choice.suggestions ? 'wizard-suggestions' : undefined}
                 aria-invalid={showErrors && !isValid(item.choice.field, answers[item.choice.field])}
                 onChange={(event) => setAnswer(item.choice!.field, event.target.value)}
               />
               {showErrors && !isValid(item.choice.field, answers[item.choice.field]) && (
                 <em role="alert">{t(UI.otherError)}</em>
-              )}
-              {item.choice.suggestions && (
-                <datalist id="wizard-suggestions">
-                  {item.choice.suggestions.map((name) => <option key={name} value={name} />)}
-                </datalist>
               )}
             </label>
           )}
@@ -270,9 +287,32 @@ function Wizard() {
             const hasError =
               showErrors &&
               (!isValid(input.field, answers[input.field]) || (item.id === 'name' && !answers.salutation));
+            const placeholder = typeof input.placeholder === 'object' ? t(input.placeholder) : input.placeholder;
+            if (input.type === 'country' || input.type === 'dial') {
+              const isDial = input.type === 'dial';
+              // Several countries share a code: mark the chosen country if the code is still its own.
+              const sameDial = countries.filter((option) => option.note === answers.countryCode).map((option) => option.key);
+              const dialCountry = sameDial.includes(answers.country) ? answers.country : sameDial[0];
+              return (
+                <div key={input.field} className={`${styles.field} ${isDial ? styles.code : ''}`}>
+                  <Dropdown
+                    label={t(input.label)}
+                    options={countries}
+                    selected={isDial ? dialCountry : answers.country}
+                    text={isDial ? answers.countryCode : label(item)}
+                    placeholder={placeholder ?? ''}
+                    texts={{ search: t(UI.search), noMatch: t(UI.noMatch), useTyped: t(UI.useTyped) }}
+                    isInvalid={hasError}
+                    onPick={(option) => (isDial ? setAnswer(input.field, option.note ?? '') : pick(input.field, option.key))}
+                    onUseTyped={isDial ? undefined : (text) => pick(input.field, text)}
+                  />
+                  {hasError && <em role="alert">{t(input.error)}</em>}
+                </div>
+              );
+            }
             const props = {
               value: answers[input.field],
-              placeholder: input.placeholder,
+              placeholder,
               autoComplete: input.autoComplete,
               'aria-invalid': hasError,
               'data-focus': index === 0 && item.id !== 'name' ? true : undefined,
@@ -299,7 +339,8 @@ function Wizard() {
   const isIntro = step === WELCOME || step === DONE;
 
   return (
-    <main className={styles.page}>
+    // It has its own texts in every language, so Google stays out.
+    <main className={styles.page} translate="no">
       {!isIntro && (
         <div
           className={styles.progress}
@@ -314,10 +355,10 @@ function Wizard() {
       )}
 
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <div ref={bodyRef} key={step} className={`${styles.body} ${isIntro ? styles.intro : ''} ${isBack ? styles.fromLeft : ''}`}>
+        <div ref={bodyRef} key={step} dir={locale === 'ar' || locale === 'fa' ? 'rtl' : undefined} className={`${styles.body} ${isIntro ? styles.intro : ''} ${isBack ? styles.fromLeft : ''}`}>
           {step === WELCOME && (
             <>
-              <p className={styles.eyebrow}>{t(UI.welcomeEyebrow)}</p>
+              <p className={styles.eyebrow} lang="en">{t(UI.welcomeEyebrow)}</p>
               <h1 className={styles.headline}>{title(UI.welcomeTitle)}</h1>
               <div className={styles.info}>
                 <p>{t(UI.welcomeText)}</p>
