@@ -45,16 +45,16 @@ export default function StructuredData() {
         alternateName: 'HEI 2027',
         description:
           'International B2B halal exhibition and strategic global platform that advances the halal economy while supporting the objectives of the D-8 Organization for Economic Cooperation.',
-        startDate: '2027-07-07',
-        endDate: '2027-07-10',
+        startDate: '2027-10-13',
+        endDate: '2027-10-17',
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: {
           '@type': 'Place',
-          name: 'Kartika Expo Center',
+          name: 'Indonesia Convention Exhibition (ICE) BSD',
           address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Jakarta',
+            addressLocality: 'Tangerang',
             addressCountry: 'ID',
           },
         },

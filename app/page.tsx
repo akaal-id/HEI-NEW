@@ -4,7 +4,6 @@ import Hero from './components/Hero/Hero';
 import BusinessMatchingHome from './components/BusinessMatching/BusinessMatchingHome';
 import BrochureSection from './components/BrochureSection/BrochureSection';
 import D8Hei2026Archive from './components/D8Hei2026Archive/D8Hei2026Archive';
-import { getHeroSlides } from './lib/heroSlides';
 
 const ArticleSection = dynamic(() => import('./components/ArticleSection/ArticleSection'), {
   loading: () => <div style={{ minHeight: '400px' }}></div>,
@@ -35,12 +34,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Home() {
-  const heroSlides = await getHeroSlides();
-
+export default function Home() {
   return (
     <main>
-      <Hero slides={heroSlides} />
+      <Hero />
       <BusinessMatchingHome />
       <BrochureSection mode="preview" />
       <ArticleSection />

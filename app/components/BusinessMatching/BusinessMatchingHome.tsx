@@ -44,11 +44,11 @@ export default function BusinessMatchingHome() {
             <div className={styles.eventMeta}>
               <div>
                 <CalendarDays aria-hidden="true" />
-                <span><strong>7-10 July 2027</strong>Four days of opportunity</span>
+                <span><strong>13–17 October 2027</strong>Five days of opportunity</span>
               </div>
               <div>
                 <MapPin aria-hidden="true" />
-                <span><strong>Kartika Expo Center</strong>Jakarta, Indonesia</span>
+                <span><strong>ICE BSD</strong>BSD City, Tangerang, Indonesia</span>
               </div>
             </div>
 
