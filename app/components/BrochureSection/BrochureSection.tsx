@@ -8,7 +8,7 @@ import Button from '../Button/Button';
 import { useEmailLead } from '../../hooks/useEmailLead';
 
 const BROCHURE_PDF = '/brochure/D8-HEI-2027-Brochure.pdf';
-const BROCHURE_PREVIEW = '/brochure/HEI-brochure-prev.jpg?v=2027-10';
+const BROCHURE_PREVIEW = '/brochure/HEI-brochure-prev.jpg?v=2027-10b';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface BrochureSectionProps {
