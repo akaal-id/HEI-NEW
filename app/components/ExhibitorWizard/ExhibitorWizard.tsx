@@ -67,7 +67,13 @@ export default function ExhibitorWizard() {
 function Wizard() {
   const locale = siteLocale();
   const [draft] = useState(() => read<Draft>(DRAFT_KEY));
-  const [answers, setAnswers] = useState<Answers>({ ...EMPTY, ...draft?.answers });
+  /** The offer email links here with the category already chosen. */
+  const [category] = useState(() => new URLSearchParams(window.location.search).get('category')?.trim().slice(0, 200));
+  const [answers, setAnswers] = useState<Answers>({
+    ...EMPTY,
+    ...draft?.answers,
+    ...(category ? { businessCategory: category } : {}),
+  });
   const [step, setStep] = useState(WELCOME);
   const [isBack, setIsBack] = useState(false);
   /** Editing one answer from the review goes straight back to the review. */
@@ -326,7 +332,7 @@ function Wizard() {
                   </li>
                 </ul>
               </div>
-              <Button variant="yellow" onClick={() => goTo(draft ? Math.min(Math.max(draft.step, 0), REVIEW) : 0)}>
+              <Button variant="yellow" onClick={() => goTo(draft ? Math.min(Math.max(draft.step, 0), REVIEW) : category ? 1 : 0)}>
                 {t(draft ? UI.resume : UI.start)}
               </Button>
             </>
