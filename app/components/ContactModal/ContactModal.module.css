@@ -88,14 +88,12 @@
   font-weight: 700;
   color: var(--hei26-dongkerblue);
   margin: 0 0 0.5rem 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .modalSubtitle {
   font-size: clamp(0.875rem, 2vw, 1rem);
   color: rgba(0, 73, 102, 0.6);
   margin: 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .contactContainer {
@@ -115,7 +113,6 @@
   font-weight: 600;
   color: var(--hei26-dongkerblue);
   margin: 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .contactButtons {
@@ -172,7 +169,6 @@
   font-size: clamp(0.875rem, 2vw, 1rem);
   font-weight: 500;
   color: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 @media (max-width: 768px) {

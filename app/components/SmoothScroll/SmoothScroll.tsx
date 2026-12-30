@@ -10,6 +10,8 @@ const OPTIONS = {
   // Lets modals and the sidebar scroll their own content.
   allowNestedScroll: true,
   stopInertiaOnNavigate: true,
+  // Arrow keys, space and page up/down scroll smoothly too, and reach the theme snap in the hero.
+  smoothKeyboard: true,
 };
 
 /** Site-wide smooth scrolling, including same-page #anchor links. */

@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, CalendarDays, MapPin, Ticket } from 'lucide-react';
-import buttonStyles from '../../../../components/Button/Button.module.css';
+import { CalendarDays, MapPin, Ticket } from 'lucide-react';
+import Button from '../../../../components/Button/Button';
 import styles from './cta.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -93,12 +93,7 @@ export default function CtaSection() {
           </div>
 
           <div className={styles.actions}>
-            <a href="#contact" className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.ctaButton}`}>
-            <span className={buttonStyles.text}>Contact Us</span>
-            <div className={buttonStyles.iconContainer}>
-              <ArrowUpRight className={buttonStyles.icon} />
-            </div>
-          </a>
+            <Button href="#contact" variant="yellow" className={styles.ctaButton}>Contact Us</Button>
             <p className={styles.note}>
               Seats for D-8 HEI Talk are limited—lock in your place at the most
               influential halal industry forum of 2026.

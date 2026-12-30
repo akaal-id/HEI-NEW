@@ -1,188 +1,143 @@
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  padding: 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  outline: none;
-  background: transparent;
-  /* Ensure <a> tags look exactly like buttons */
-  color: inherit;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-.text {
-  display: flex;
-  align-items: center;
-  padding: 12px 24px;
-  font-size: clamp(12px, 1vw, 14px);
-  font-weight: 500;
-  white-space: nowrap;
-  border-radius: 999px;
-  height: 48px;
-  box-sizing: border-box;
-}
-
-.iconContainer {
-  display: flex;
-  align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  margin-left: -1px;
-  flex-shrink: 0;
+  gap: 0.625rem;
   box-sizing: border-box;
-  transition: background 0.3s ease, transform 1s ease;
+  height: 3rem;
+  padding: 0 1.375rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    text-decoration-color 0.25s ease;
 }
 
-.icon {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.5;
+.button:hover {
+  background: var(--button-bg-hover);
+  color: var(--button-text-hover, var(--button-text));
 }
 
-/* Primary Button Styles */
-.primary .text {
-  color: white;
-  background: var(--hei26-linearblue);
-  text-transform: uppercase;
-  letter-spacing: 0.1rem;
+.sm {
+  height: 2.625rem;
+  padding: 0 1.125rem;
+  font-size: 0.875rem;
 }
 
-.primary .iconContainer {
-  border: 1.5px solid var(--hei26-skyblue);
-  background: transparent;
+.primary {
+  --button-bg: #00857f;
+  --button-bg-hover: #006a66;
+  --button-text: #fff;
 }
 
-.primary .icon {
-  color: var(--hei26-skyblue);
+.primary.onDark {
+  --button-bg: #35d0c5;
+  --button-bg-hover: #6fe3da;
+  --button-text: var(--hei26-nightgreen);
 }
 
-.primary:hover .text {
-  background: linear-gradient(90deg, #0F5C5C 0%, #1F8F8F 100%);
-  transition: all 0.6s ease;
+.yellow {
+  --button-bg: #ffb000;
+  --button-bg-hover: #ffc549;
+  --button-text: var(--hei26-nightgreen);
 }
 
-.primary:hover .iconContainer {
-  background: var(--hei26-skyblue);
-  transform: translateX(4px);
+.secondary {
+  --button-bg: #d8eeeb;
+  --button-bg-hover: #bfe0dc;
+  --button-text: var(--hei26-deepgreen);
 }
 
-.primary:hover .iconContainer .icon {
-  color: var(--background);
-  transition: all 0.3s ease;
+.secondary.onDark {
+  --button-bg: rgba(255, 255, 255, 0.14);
+  --button-bg-hover: rgba(255, 255, 255, 0.24);
+  --button-text: #fff;
 }
 
-/* Secondary Button Styles */
-.secondary .text {
-  color: var(--hei26-dongkerblue);
-  background: transparent;
+.stroke {
+  --button-bg: transparent;
+  --button-bg-hover: var(--hei26-deepgreen);
+  --button-text: var(--hei26-deepgreen);
+  --button-text-hover: #fff;
+  border-color: var(--hei26-deepgreen);
 }
 
-.secondary .iconContainer {
-  border: 1.5px solid var(--hei26-skyblue);
-  background: transparent;
+.stroke.onDark {
+  --button-bg-hover: #fff;
+  --button-text: #fff;
+  --button-text-hover: var(--hei26-deepgreen);
+  border-color: #fff;
 }
 
-.secondary .icon {
-  color: var(--hei26-skyblue);
+.tertiary {
+  --button-bg: none;
+  --button-bg-hover: none;
+  --button-text: var(--hei26-skyblue);
+  --button-text-hover: var(--hei26-deepgreen);
+  padding: 0;
+  text-decoration: underline transparent;
+  text-underline-offset: 0.35em;
 }
 
-.secondary:hover .text {
-  color: var(--hei26-turquoise);
-  transition: all 0.6s ease;
+.tertiary.onDark {
+  --button-text: var(--hei26-turquoise);
+  --button-text-hover: #fff;
 }
 
-.secondary:hover .iconContainer {
-  background: var(--hei26-skyblue);
-  transform: translateX(4px);
+.tertiary:hover {
+  text-decoration-color: currentColor;
 }
 
-.secondary:hover .iconContainer .icon {
-  color: var(--background);
-  transition: all 0.3s ease;
+/* Chevron at rest. On hover it moves right while the line grows out of its corner (11, 8). */
+.arrow {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
 }
 
-/* Tertiary Button Styles */
-.tertiary .text {
-  color: var(--hei26-dongkerblue);
-  background: transparent;
-  padding: 12px 0;
+.line {
+  transform: scaleX(0);
+  transform-origin: 11px 8px;
+  transition: transform 0.3s ease;
 }
 
-.tertiary:hover .text {
-  color: var(--hei26-turquoise);
-  transition: all 0.3s ease;
+.button:hover .arrow,
+.button:focus-visible .arrow {
+  transform: translateX(3px);
 }
 
-/* Yellow Button Styles */
-.yellow .text {
-  color: white;
-  background: var(--hei26-linearyellow);
-  text-transform: uppercase;
-  letter-spacing: 0.1rem;
-}
-
-.yellow .iconContainer {
-  border: 1.5px solid #F2A900;
-  background: transparent;
-}
-
-.yellow .icon {
-  color: #F2A900;
-}
-
-.yellow:hover .text {
-  position: relative;
-  transition: all 0.3s ease;
-}
-.yellow:hover .text::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-}
-
-.yellow:hover .iconContainer {
-  background: #F2A900;
-  transform: translateX(4px);
-}
-
-.yellow:hover .iconContainer .icon {
-  color: white;
-  transition: all 0.3s ease;
-}
-
-/* Common States */
-.button:active {
-  transform: translateY(0);
-}
-
-.button:focus-visible {
-  outline: 1.5px solid var(--hei26-skyblue);
-  outline-offset: 2px;
-}
-
-.button:disabled,
-.disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.button:disabled:hover .text,
-.disabled:hover .text,
-.button:disabled:hover .iconContainer,
-.disabled:hover .iconContainer {
+.button:hover .line,
+.button:focus-visible .line {
   transform: none;
 }
 
+.button:focus-visible {
+  outline: 2px solid var(--hei26-skyblue);
+  outline-offset: 2px;
+}
+
+.onDark:focus-visible {
+  outline-color: var(--hei26-gold-soft);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { Mail, CheckCircle, Phone } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import Button from '../Button/Button';
 import { runAnimeReveal } from '../../lib/animeReveal';
 import styles from './Footer.module.css';
@@ -80,12 +80,10 @@ export default function Footer() {
             {status === 'success' ? (
               <div className={styles.successContainer}>
                 <p className={styles.successMessage}>Thank you! You&apos;ve been subscribed.</p>
-                <Button 
-                  onClick={resetForm} 
-                  className={styles.subscribeButton} 
-                  textClassName={styles.subscribeButtonText}
-                  iconClassName={styles.subscribeButtonIcon}
-                  icon={CheckCircle}
+                <Button
+                  onClick={resetForm}
+                  onDark
+                  className={styles.subscribeButton}
                 >
                   Add another email
                 </Button>
@@ -101,11 +99,9 @@ export default function Footer() {
                   required
                   disabled={status === 'submitting'}
                 />
-                <Button 
-                  icon={Mail} 
-                  className={styles.subscribeButton} 
-                  textClassName={styles.subscribeButtonText}
-                  iconClassName={styles.subscribeButtonIcon}
+                <Button
+                  onDark
+                  className={styles.subscribeButton}
                   type="submit"
                 >
                   {status === 'submitting' ? 'Sending...' : 'Subscribe'}

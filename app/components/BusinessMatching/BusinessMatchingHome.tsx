@@ -31,27 +31,10 @@ export default function BusinessMatchingHome() {
         <div className={styles.heroPattern} aria-hidden="true" />
         <div className={styles.heroInner}>
           <div className={styles.heroTop}>
-            <span className={styles.eyebrow}>D-8 Halal Expo Indonesia 2027</span>
             <h2 id="business-matching-intro-title">
               The D-8 Halal
               <span>Trade Floor</span>
             </h2>
-            <p className={styles.heroLead}>
-              A curated marketplace where halal businesses, qualified buyers, investors,
-              and industry leaders meet across one connected platform.
-            </p>
-
-            <div className={styles.eventMeta}>
-              <div>
-                <CalendarDays aria-hidden="true" />
-                <span><strong>13–17 October 2027</strong>Five days of opportunity</span>
-              </div>
-              <div>
-                <MapPin aria-hidden="true" />
-                <span><strong>ICE BSD</strong>BSD City, Tangerang, Indonesia</span>
-              </div>
-            </div>
-
             <div className={styles.heroActions}>
               <Button href="#contact">Contact Us</Button>
               <Button href="#milestone" variant="secondary">Discover HEI</Button>

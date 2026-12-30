@@ -2,10 +2,9 @@
 .heroInner,
 .programRail {
   width: 100%;
-  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--container-pad);
   box-sizing: border-box;
+  padding-inline: var(--page-edge);
 }
 
 .hero,
@@ -23,7 +22,6 @@
   overflow: hidden;
   padding: 156px 0 72px;
   color: white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   background:
     radial-gradient(circle at 78% 16%, rgba(124, 198, 198, 0.24), transparent 30%),
     linear-gradient(135deg, var(--hei26-deepgreen) 0%, #0f5c5c 58%, #147272 100%);
@@ -58,7 +56,6 @@
   min-width: 0;
 }
 
-.eyebrow,
 .sectionEyebrow,
 .lightEyebrow {
   display: inline-flex;
@@ -70,11 +67,6 @@
   text-transform: uppercase;
 }
 
-.eyebrow {
-  color: var(--hei26-gold-soft);
-}
-
-.eyebrow::before,
 .sectionEyebrow::before,
 .lightEyebrow::before {
   width: 28px;
@@ -86,7 +78,6 @@
 .heroHeadline h1 {
   max-width: 820px;
   margin: 24px 0 20px;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(3.25rem, 5.2vw, 5.5rem);
   font-weight: 600;
   line-height: 1.02;
@@ -96,51 +87,6 @@
 .heroHeadline h1 span {
   display: block;
   color: var(--hei26-gold-soft);
-}
-
-.heroLead {
-  max-width: 620px;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: clamp(1rem, 1.35vw, 1.16rem);
-  line-height: 1.75;
-}
-
-.eventMeta {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 28px;
-}
-
-.eventMeta > div {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 74px;
-  padding: 15px 17px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(12px);
-}
-
-.eventMeta svg {
-  flex: 0 0 auto;
-  width: 22px;
-  color: var(--hei26-gold-soft);
-}
-
-.eventMeta span {
-  color: rgba(255, 255, 255, 0.64);
-  font-size: 0.73rem;
-  line-height: 1.45;
-}
-
-.eventMeta strong {
-  display: block;
-  color: white;
-  font-size: 0.88rem;
 }
 
 .heroActions {
@@ -219,6 +165,7 @@
 
 .heroVisualStatement strong {
   display: block;
+  font-family: var(--font-headline), sans-serif;
   font-size: clamp(1.4rem, 2.2vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
@@ -278,7 +225,6 @@
 
 .milestone {
   padding: clamp(5rem, 8vw, 8rem) 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .milestone {
@@ -296,7 +242,6 @@
   max-width: 850px;
   margin: 17px 0 0;
   color: var(--hei26-deepgreen);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   font-weight: 600;
   line-height: 1.15;
@@ -316,7 +261,6 @@
   max-width: 900px;
   margin: 18px 0 0;
   color: var(--hei26-deepgreen);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(2.3rem, 3.5vw, 3.25rem);
   font-weight: 500;
   line-height: 1.02;
@@ -332,7 +276,6 @@
   display: block;
   margin-bottom: 10px;
   color: var(--hei26-forest);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.74rem;
   font-weight: 650;
   letter-spacing: 0.14em;
@@ -418,7 +361,6 @@
 
 .timelineMarker span {
   color: var(--hei26-forest);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.65rem;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -517,7 +459,6 @@
   background:
     radial-gradient(circle at 5% 10%, rgba(124, 198, 198, 0.13), transparent 24%),
     white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .lightEyebrow {
@@ -581,7 +522,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.69rem;
   font-weight: 650;
   letter-spacing: 0.13em;
@@ -653,7 +593,6 @@
 
 .audienceList span {
   color: var(--hei26-amber);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.63rem;
   font-weight: 650;
 }
@@ -692,7 +631,6 @@
 
 .transactionTotal > span {
   color: var(--hei26-gold-soft);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.69rem;
   font-weight: 650;
   letter-spacing: 0.14em;
@@ -701,7 +639,6 @@
 
 .transactionTotal > strong {
   margin: 18px 0 14px;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(2.75rem, 4.6vw, 4.7rem);
   font-weight: 600;
   line-height: 0.98;
@@ -732,7 +669,6 @@
 .impactIntro h3 {
   max-width: 520px;
   margin: 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(1.35rem, 1.8vw, 1.8rem);
   font-weight: 300;
   line-height: 1.28;
@@ -775,7 +711,6 @@
   display: block;
   margin-bottom: 12px;
   color: white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(2.15rem, 3.2vw, 3.25rem);
   font-weight: 600;
   line-height: 0.9;
@@ -802,7 +737,6 @@
   align-items: center;
   gap: 10px;
   color: rgba(255, 255, 255, 0.8);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.67rem;
   font-weight: 650;
   letter-spacing: 0.1em;
@@ -840,7 +774,6 @@
 .packages {
   padding: clamp(5rem, 7vw, 7rem) 0;
   color: white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   background:
     radial-gradient(circle at 8% 12%, rgba(124, 198, 198, 0.17), transparent 24%),
     radial-gradient(circle at 92% 78%, rgba(242, 169, 0, 0.11), transparent 28%),
@@ -925,7 +858,6 @@
 
 .packageLabel {
   color: var(--hei26-forest);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -935,7 +867,6 @@
 .packageCard h3 {
   max-width: 500px;
   margin: 26px 0 26px;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   color: var(--hei26-deepgreen);
   font-size: clamp(1.9rem, 2.6vw, 2.55rem);
   font-weight: 550;
@@ -971,11 +902,14 @@
 .packageCard li svg {
   flex: 0 0 auto;
   width: 17px;
+  height: 17px;
   padding: 3px;
   border-radius: 50%;
   box-sizing: content-box;
   background: rgba(15, 92, 92, 0.1);
   color: var(--hei26-forest);
+  /* Or the round shape also cuts the corners off the icon. */
+  overflow: visible;
 }
 
 .pricing {
@@ -1047,7 +981,6 @@
 
 .packageCta h3 {
   margin: 8px 0 5px;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
   font-weight: 600;
   line-height: 1.1;
@@ -1068,10 +1001,6 @@
   .heroHeadline,
   .heroDetails {
     max-width: 900px;
-  }
-
-  .eventMeta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .programGrid {
@@ -1102,7 +1031,6 @@
   .heroInner,
   .programRail {
     width: 100%;
-    padding-inline: 1rem;
   }
 
   .hero {
@@ -1113,7 +1041,6 @@
     font-size: clamp(2.65rem, 12vw, 4rem);
   }
 
-  .eventMeta,
   .programGrid,
   .packageGrid,
   .packageCard ul,
@@ -1303,6 +1230,22 @@
     linear-gradient(180deg, #f9fbfa 0%, #f5f9f7 68%, #fbfaf5 100%);
 }
 
+/* The home hero's floor fades out here, behind the heading. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(13rem, 24vw, 22rem);
+  background: linear-gradient(
+    rgb(var(--hero-floor)),
+    rgb(var(--hero-floor) / 0.72) 20%,
+    rgb(var(--hero-floor) / 0.36) 42%,
+    rgb(var(--hero-floor) / 0.12) 68%,
+    transparent
+  );
+  pointer-events: none;
+}
+
 .heroPattern {
   opacity: 0.38;
   background-image:
@@ -1327,22 +1270,10 @@
   text-align: center;
 }
 
-.eyebrow {
-  margin-bottom: 1.55rem;
-  color: var(--hei26-forest);
-  font-size: 0.69rem;
-  letter-spacing: 0.18em;
-}
-
-.eyebrow::before {
-  width: 24px;
-}
-
 .heroTop h2 {
   max-width: 14ch;
   margin: 0;
   color: var(--hei26-deepgreen);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(3.4rem, 7vw, 6.2rem);
   font-weight: 500;
   line-height: 0.96;
@@ -1356,51 +1287,6 @@
   background-clip: text;
   color: transparent;
   -webkit-background-clip: text;
-}
-
-.heroLead {
-  max-width: 58ch;
-  margin: 1.7rem 0 0;
-  color: rgba(28, 43, 43, 0.7);
-  font-size: clamp(1.04rem, 1.55vw, 1.2rem);
-  line-height: 1.55;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.eventMeta {
-  display: flex;
-  margin-top: 2rem;
-  align-items: stretch;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.eventMeta > div {
-  min-width: 248px;
-  min-height: 64px;
-  padding: 0.8rem 1rem;
-  border: 1px solid rgba(15, 92, 92, 0.12);
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.68);
-  box-shadow: 0 8px 24px rgba(10, 63, 63, 0.035);
-  backdrop-filter: blur(12px);
-  text-align: left;
-}
-
-.eventMeta svg {
-  width: 19px;
-  color: var(--hei26-skyblue);
-}
-
-.eventMeta span {
-  color: rgba(28, 43, 43, 0.56);
-  font-size: 0.68rem;
-}
-
-.eventMeta strong {
-  color: var(--hei26-deepgreen);
-  font-size: 0.78rem;
 }
 
 .heroActions {
@@ -1565,24 +1451,6 @@
     line-height: 0.98;
   }
 
-  .heroLead {
-    max-width: 33ch;
-    margin-top: 1.35rem;
-    font-size: 1rem;
-  }
-
-  .eventMeta {
-    width: 100%;
-    max-width: 460px;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .eventMeta > div {
-    width: 100%;
-    min-width: 0;
-  }
-
   .heroActions {
     margin-top: 1.75rem;
   }
@@ -1649,68 +1517,16 @@
 }
 
 /* Refinements: quieter navigation rhythm and an editorial, frameless hero. */
-.eyebrow,
 .sectionEyebrow,
 .lightEyebrow {
   gap: 0;
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 650;
 }
 
-.eyebrow::before,
 .sectionEyebrow::before,
 .lightEyebrow::before {
   display: none;
   content: none;
-}
-
-.eventMeta {
-  display: grid;
-  width: min(100%, 470px);
-  padding: 0.82rem 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid rgba(10, 63, 63, 0.14);
-  border-bottom: 1px solid rgba(10, 63, 63, 0.14);
-  gap: 0;
-}
-
-.eventMeta > div {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-  padding: 0 0.95rem;
-  grid-template-columns: 32px minmax(0, 1fr);
-  align-items: center;
-  gap: 0.72rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.eventMeta > div + div {
-  border-left: 1px solid rgba(10, 63, 63, 0.14);
-}
-
-.eventMeta svg {
-  width: 16px;
-  height: 16px;
-  padding: 8px;
-  border-radius: 50%;
-  box-sizing: content-box;
-  background: rgba(124, 198, 198, 0.16);
-}
-
-.eventMeta span {
-  display: block;
-  font-size: 0.68rem;
-  line-height: 1.35;
-}
-
-.eventMeta strong {
-  margin-bottom: 0.16rem;
-  font-size: 0.8rem;
 }
 
 .heroGlow {
@@ -1763,24 +1579,6 @@
 }
 
 @media (max-width: 760px) {
-  .eyebrow {
-    margin-bottom: 1.3rem;
-  }
-
-  .eventMeta {
-    max-width: 330px;
-    padding: 0;
-    grid-template-columns: 1fr;
-  }
-
-  .eventMeta > div {
-    padding: 0.85rem 0.35rem;
-  }
-
-  .eventMeta > div + div {
-    border-top: 1px solid rgba(10, 63, 63, 0.14);
-    border-left: 0;
-  }
 
   .heroMedia {
     aspect-ratio: 4 / 3;

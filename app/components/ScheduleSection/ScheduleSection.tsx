@@ -9,6 +9,7 @@ import {
 } from '../../data/schedule';
 import { groupByDay } from './scheduleUtils';
 import ScheduleDayGroup from './ScheduleDayGroup';
+import Button from '../Button/Button';
 import styles from './ScheduleSection.module.css';
 
 type ScheduleViewId =
@@ -135,13 +136,9 @@ export default function ScheduleSection() {
               <p className={styles.panelHint}>
                 Tap a day to expand or collapse its sessions.
               </p>
-              <button
-                type="button"
-                className={styles.panelAction}
-                onClick={allExpanded ? collapseAll : expandAll}
-              >
+              <Button variant="stroke" size="sm" onClick={allExpanded ? collapseAll : expandAll}>
                 {allExpanded ? 'Collapse all' : 'Expand all'}
-              </button>
+              </Button>
             </div>
           )}
 

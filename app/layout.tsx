@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Inter, Plus_Jakarta_Sans, Lora, Mulish } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import SiteChrome from "./components/SiteChrome/SiteChrome";
 import MetaPixel from "./components/MetaPixel/MetaPixel";
 import StructuredData from "./components/StructuredData/StructuredData";
@@ -8,28 +9,17 @@ import { Analytics } from "@vercel/analytics/next";
 import { getSiteSettings } from "./lib/siteSettings";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+/** Headlines only (h1 to h4, see globals.css). */
+const headlineFont = Plus_Jakarta_Sans({
+  variable: "--font-headline",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const mulish = Mulish({
-  variable: "--font-mulish",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+/** Everything else. Open Sauce Sans, SIL Open Font License. */
+const bodyFont = localFont({
+  src: "./fonts/OpenSauceSans.woff2",
+  weight: "300 900",
+  variable: "--font-body",
 });
 
 export const viewport: Viewport = {
@@ -117,7 +107,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plusJakartaSans.variable} ${lora.variable} ${mulish.variable} antialiased`}
+        className={`${headlineFont.variable} ${bodyFont.variable} antialiased`}
       >
         <StructuredData />
         <MetaPixel nonce={nonce} />

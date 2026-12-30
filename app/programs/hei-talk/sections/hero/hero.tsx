@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ArrowDown, CalendarDays, MapPin } from 'lucide-react';
-import buttonStyles from '../../../../components/Button/Button.module.css';
+import { CalendarDays, MapPin } from 'lucide-react';
+import Button from '../../../../components/Button/Button';
 import styles from './hero.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -141,16 +141,8 @@ export default function HeroSection() {
         </p>
 
         <div className={styles.actions}>
-          <a href="#contact" className={`${buttonStyles.button} ${buttonStyles.yellow}`}>
-            <span className={buttonStyles.text}>Contact Us</span>
-            <div className={buttonStyles.iconContainer}>
-              <ArrowUpRight className={buttonStyles.icon} />
-            </div>
-          </a>
-          <a href="#agenda" className={styles.ghostLink}>
-            View the Agenda
-            <ArrowDown size={16} strokeWidth={1.75} />
-          </a>
+          <Button href="#contact" variant="yellow">Contact Us</Button>
+          <Button href="#agenda" variant="stroke" onDark>View the Agenda</Button>
         </div>
 
         <div className={styles.statsBar}>

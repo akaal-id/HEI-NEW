@@ -1,8 +1,8 @@
 .section {
   width: 100%;
-  padding: 6rem 0.5rem;
+  padding-block: 6rem;
   background: white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .sectionAlt {
@@ -12,7 +12,6 @@
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1rem;
 }
 
 .content {
@@ -97,7 +96,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 4rem 0.5rem;
+    padding-block: 4rem;
   }
 
   .content {

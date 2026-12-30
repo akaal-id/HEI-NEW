@@ -86,7 +86,7 @@ export default function ArticleDetail({ article }: ArticleDetailProps) {
         <div className={styles.footer}>
           <Button 
             href="/articles" 
-            variant="secondary"
+            variant="stroke"
             className={styles.backButton}
           >
             View All Articles

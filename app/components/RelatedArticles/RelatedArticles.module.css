@@ -24,7 +24,6 @@
 }
 
 .title {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 700;
   color: var(--hei26-dongkerblue);

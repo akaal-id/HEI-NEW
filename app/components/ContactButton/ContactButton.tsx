@@ -3,18 +3,17 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Calendar, Phone } from 'lucide-react';
+import { BookOpen, Calendar } from 'lucide-react';
 import ContactModal from '../ContactModal/ContactModal';
 import styles from './ContactButton.module.css';
 
 interface ContactButtonProps {
-  contactVisible?: boolean;
   guideVisible?: boolean;
   scheduleVisible?: boolean;
 }
 
+/** The contact popup, opened by any link to #contact, plus the optional Guide and Schedule side buttons. */
 export default function ContactButton({
-  contactVisible = true,
   guideVisible = true,
   scheduleVisible = true,
 }: ContactButtonProps) {
@@ -43,31 +42,20 @@ export default function ContactButton({
   // Any link to #contact opens the contact modal. /register is matched because hero slides saved in the database may still use it.
   useEffect(() => {
     const openContact = (event: MouseEvent) => {
-      if (!(event.target as Element).closest('a[href$="#contact"], a[href^="/register"]')) return;
+      if (!(event.target as Element).closest('a[href$="#contact"], a[href^="/register"]:not([href="/register/exhibitor"])')) return;
       event.preventDefault();
       setIsContactModalOpen(true);
     };
-    document.addEventListener('click', openContact, true);
-    return () => document.removeEventListener('click', openContact, true);
+    // On window, so it comes before the page loader (usePageLoader).
+    window.addEventListener('click', openContact, true);
+    return () => window.removeEventListener('click', openContact, true);
   }, []);
 
-  const showSideActions = isDesktop && (contactVisible || guideVisible || scheduleVisible);
+  const showSideActions = isDesktop && (guideVisible || scheduleVisible);
 
   return (
     <>
       {showSideActions && <div className={styles.sideActions} aria-label="Quick actions">
-        {contactVisible && (
-          <button
-            type="button"
-            className={`${styles.sideButton} ${styles.contactButton}`}
-            onClick={() => setIsContactModalOpen(true)}
-            aria-label="Contact us"
-          >
-            <Phone className={styles.buttonIcon} aria-hidden="true" />
-            <span className={styles.buttonText}>Contact Us</span>
-          </button>
-        )}
-
         {guideVisible && (
           <Link
             href="/guide"

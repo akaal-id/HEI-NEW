@@ -109,26 +109,6 @@
   flex-shrink: 0;
 }
 
-.logoutButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid rgba(200, 90, 67, 0.3);
-  background: transparent;
-  color: var(--hei26-coral-dark);
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.logoutButton:hover {
-  background: var(--hei26-coral-soft);
-}
-
 .body {
   display: flex;
   min-height: 0;

@@ -120,10 +120,9 @@ export default function ProgramSection() {
               <p className={styles.showcaseSubtext}>{activeProgram.description}</p>
               <Button
                 href={activeProgram.href}
-                variant="secondary"
+                variant="stroke"
+                onDark
                 className={styles.showcaseButton}
-                textClassName={styles.cardButtonText}
-                iconClassName={styles.cardButtonIcon}
               >
                 Discover More
               </Button>

@@ -12,7 +12,6 @@ type BooleanSiteSettingKey = {
 }[keyof SiteSettings];
 
 const SIDEBAR_CHILDREN: { key: BooleanSiteSettingKey; label: string }[] = [
-  { key: 'sidebarContactVisible', label: 'Contact Us' },
   { key: 'sidebarGuideVisible', label: 'Guide' },
   { key: 'sidebarScheduleVisible', label: 'Schedule' },
 ];
@@ -201,7 +200,6 @@ export default function AdminComponentsForm() {
   const setAllSidebar = (checked: boolean) => {
     setSettings((current) => ({
       ...current,
-      sidebarContactVisible: checked,
       sidebarGuideVisible: checked,
       sidebarScheduleVisible: checked,
     }));

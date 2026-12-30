@@ -8,16 +8,14 @@
       transparent 55%
     ),
     var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .container {
-  max-width: var(--container-max);
   margin: 0 auto;
-  padding-inline: var(--container-pad);
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  padding-inline: var(--page-edge);
 }
 
 .header {
@@ -128,27 +126,6 @@
   margin: 0;
   font-size: 13px;
   color: rgba(28, 43, 43, 0.5);
-}
-
-.panelAction {
-  flex-shrink: 0;
-  padding: 0.4rem 0.85rem;
-  border: 1px solid rgba(15, 92, 92, 0.16);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--hei26-dongkerblue);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.panelAction:hover {
-  background: rgba(15, 92, 92, 0.04);
-  border-color: rgba(15, 92, 92, 0.28);
 }
 
 .dayList {

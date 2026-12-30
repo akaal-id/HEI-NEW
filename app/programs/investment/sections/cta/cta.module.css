@@ -1,11 +1,11 @@
 .section {
   position: relative;
   width: 100%;
-  padding: clamp(6rem, 12vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(6rem, 12vw, 8rem);
   background: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
   isolation: isolate;
+  padding-inline: var(--page-edge);
 }
 
 .decoration {
@@ -141,6 +141,6 @@
 
 @media (max-width: 480px) {
   .section {
-    padding: 4rem 1rem;
+    padding-block: 4rem;
   }
 }

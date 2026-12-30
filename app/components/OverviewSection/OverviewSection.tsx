@@ -132,12 +132,7 @@ export default function OverviewSection() {
             </div>
           </div>
           <div className={styles.introButton}>
-            <a href="/about/d8-organization" className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.button}`}>
-              <span className={buttonStyles.text}>Get to Know D-8 More</span>
-              <div className={buttonStyles.iconContainer}>
-                <ArrowUpRight className={buttonStyles.icon} />
-              </div>
-            </a>
+            <Button href="/about/d8-organization" variant="yellow" className={styles.button}>Get to Know D-8 More</Button>
           </div>
         </div> */}
       </div>
@@ -187,20 +182,11 @@ export default function OverviewSection() {
               D-8 Halal Expo Indonesia 2026 is the strategic halal trade and investment platform aligned with the D-8 Summit, uniting governments, global buyers, investors, and halal industry leaders in one integrated ecosystem.
             </p>
             <div className={styles.buttonGroup}>
-              <a 
-                href="/brochure"
-                className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.button}`}
-              >
-                <span className={buttonStyles.text}>Download Brochure</span>
-                <div className={buttonStyles.iconContainer}>
-                  <ArrowUpRight className={buttonStyles.icon} />
-                </div>
-              </a>
+              <Button href="/brochure" variant="yellow" className={styles.button}>Download Brochure</Button>
               <Button 
                 href="#opportunities" 
-                variant="tertiary" 
-                className={styles.tertiaryButton}
-                textClassName={styles.tertiaryButtonText}
+                variant="stroke"
+                onDark
               >
                 Explore Opportunities
               </Button>

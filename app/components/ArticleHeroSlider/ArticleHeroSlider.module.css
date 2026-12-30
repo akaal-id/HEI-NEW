@@ -94,11 +94,9 @@
   font-size: clamp(12px, 1.4vw, 14px);
   font-weight: 600;
   width: fit-content;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .slideTitle {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(24px, 4vw, 40px);
   font-weight: 700;
   line-height: 1.2;
@@ -108,7 +106,6 @@
 }
 
 .slideDescription {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(14px, 1.8vw, 18px);
   line-height: 1.6;
   margin: 0;

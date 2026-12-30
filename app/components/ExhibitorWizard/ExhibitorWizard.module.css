@@ -1,0 +1,440 @@
+/* Headline, details and labels are the home hero's own styles (composes), so both pages stay the same. */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow-x: clip;
+  padding-top: 5rem;
+  --scene-width: 106vw;
+  background: linear-gradient(#fbfdfd, #f2f9f8 50%, #e2f1ef);
+  color: var(--hei26-deepgreen);
+}
+
+/* No bottom navigation here, so no room kept for it (globals.css). */
+:global(body):has(.page) {
+  padding-bottom: 0;
+}
+
+.eyebrow {
+  composes: eyebrow from '../Hero/Hero.module.css';
+}
+
+.headline {
+  composes: headline from '../Hero/Hero.module.css';
+}
+
+.info {
+  composes: info from '../Hero/Hero.module.css';
+}
+
+.info p {
+  text-wrap: balance;
+}
+
+.details {
+  composes: details from '../Hero/Hero.module.css';
+}
+
+.title {
+  composes: headline from '../Hero/Hero.module.css';
+  outline: none;
+}
+
+.page .title {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.page .title span {
+  display: inline;
+}
+
+.progress {
+  width: min(100% - 2 * var(--page-edge), 40rem);
+  height: 0.375rem;
+  margin: 2rem auto 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgba(21, 122, 122, 0.12);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--hei26-deepgreen), #1a8a8a);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.body {
+  width: min(100% - 2 * var(--page-edge), 40rem);
+  margin: 0 auto;
+  padding-block: clamp(1.75rem, 5svh, 3.5rem) 2.5rem;
+  animation: enter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --from: 2.5rem;
+}
+
+.fromLeft {
+  --from: -2.5rem;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+.hint {
+  margin: 1rem 0 0;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Welcome and thank-you screens */
+.form:has(.intro) {
+  flex: none;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100% - 2 * var(--page-edge));
+  padding-block: clamp(2.5rem, 7svh, 6rem) 1rem;
+}
+
+.intro .hint {
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+}
+
+.success {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: #00857f;
+  color: #fff;
+  animation: pop 0.5s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.success svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* The hero's building at the hero's size, cut off by the bottom of the screen. */
+.building {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 10rem;
+  max-height: calc(var(--scene-width) * 0.4);
+  margin-top: auto;
+  overflow: hidden;
+}
+
+.building img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--scene-width);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+}
+
+/* Answers */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(10, 63, 63, 0.14);
+  border-radius: 0.75rem;
+  background: #fff;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.option svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.625rem;
+  border-radius: 50%;
+  /* Or the round shape also cuts the corners off the icon. */
+  overflow: visible;
+  background: rgba(21, 122, 122, 0.12);
+  color: var(--hei26-skyblue);
+}
+
+.option:active {
+  transform: scale(0.98);
+}
+
+.option[aria-pressed='true'] {
+  border-color: #00857f;
+  background: #d8eeeb;
+}
+
+@media (hover: hover) {
+  .option:hover {
+    border-color: #00857f;
+  }
+}
+
+.compact .option,
+.titles .option {
+  justify-content: center;
+  min-height: 3.5rem;
+  text-align: center;
+}
+
+.titles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.titles .option {
+  padding-inline: 0.25rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.25rem 0.75rem;
+  margin-top: 2rem;
+}
+
+.titles + .fields {
+  margin-top: 1.25rem;
+}
+
+.field {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.options + .field {
+  margin-top: 1.25rem;
+}
+
+.code {
+  grid-column: 1;
+}
+
+.code + .field {
+  grid-column: 2;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid rgba(10, 63, 63, 0.2);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  resize: none;
+  outline: none;
+}
+
+.field :is(input, textarea)::placeholder {
+  color: rgba(10, 63, 63, 0.4);
+}
+
+.field :is(input, textarea):focus {
+  border-color: #00857f;
+  box-shadow: 0 0 0 1px #00857f;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #c2410c;
+}
+
+.field em,
+.sendError {
+  color: #b23a0a;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.sendError {
+  margin: 1.25rem 0 0;
+}
+
+/* Off screen rather than display: none, which bots recognise. */
+.trap {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.review {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(10, 63, 63, 0.14);
+  border-radius: 0.75rem;
+  background: #fff;
+  list-style: none;
+}
+
+.review li + li {
+  border-top: 1px solid rgba(10, 63, 63, 0.08);
+}
+
+.review button {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.625rem 1rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review button:hover {
+  background: #f2f9f8;
+}
+
+.review span {
+  font-size: 0.875rem;
+}
+
+.review strong {
+  font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.review svg {
+  width: 1rem;
+  color: var(--hei26-skyblue);
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 1rem var(--page-edge) max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(10, 63, 63, 0.08);
+  background: #fff;
+}
+
+/* Clear of the navbar and the footer when focus scrolls them into view. */
+.field :is(input, textarea) {
+  scroll-margin-block: 7rem;
+}
+
+.page :is(.option, .review button):focus-visible {
+  outline: 2px solid var(--hei26-skyblue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .page {
+    --scene-width: 160vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding-top: 4.25rem;
+    --scene-width: 200vw;
+  }
+
+  .progress {
+    margin-top: 1.5rem;
+  }
+
+  .options {
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+  }
+
+  .option {
+    gap: 0.5rem;
+    padding-inline: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .option svg {
+    width: 1rem;
+    height: 1rem;
+    padding: 0.5rem;
+  }
+
+  .review button {
+    grid-template-columns: 5.5rem minmax(0, 1fr) 1rem;
+    gap: 0.75rem;
+  }
+
+  .footer button:last-child {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .success {
+    animation: none;
+  }
+
+  .progress span {
+    transition: none;
+  }
+}

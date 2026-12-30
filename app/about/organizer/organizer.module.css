@@ -37,10 +37,10 @@
    ===================================================================== */
 .profileSection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
+  padding-inline: var(--page-edge);
 }
 
 .profileInner {
@@ -153,7 +153,7 @@
 
 @media (max-width: 480px) {
   .profileSection {
-    padding: 3.5rem 1rem;
+    padding-block: 3.5rem;
   }
 
   .profileHeadline {
@@ -178,8 +178,8 @@
    ===================================================================== */
 .statsSection {
   width: 100%;
+  padding-inline: var(--guide-edge);
   background: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
 }
 
@@ -270,9 +270,9 @@
    ===================================================================== */
 .clientsSection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: #ffffff;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .clientsContainer {
@@ -384,9 +384,9 @@
    ===================================================================== */
 .timelineSection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .timelineContainer {
@@ -525,10 +525,10 @@
    ===================================================================== */
 .capSection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
+  padding-inline: var(--page-edge);
 }
 
 .capContainer {

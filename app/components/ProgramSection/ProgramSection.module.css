@@ -3,7 +3,6 @@
   width: 100%;
   padding: clamp(4rem, 8vw, 8rem) 0;
   background-color: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   z-index: 1;
   display: block;
   visibility: visible;
@@ -235,35 +234,6 @@
   color: white;
 }
 
-.cardButtonText {
-  color: white !important;
-  background: transparent !important;
-  border: 1px solid white !important;
-}
-
-.cardButtonIcon {
-  border: 1px solid white !important;
-  background: transparent !important;
-}
-
-.cardButtonIcon svg {
-  color: white !important;
-}
-
-.cardButton:hover .cardButtonText {
-  background: white !important;
-  color: var(--hei26-dongkerblue) !important;
-}
-
-.cardButton:hover .cardButtonIcon {
-  background: white !important;
-  border-color: white !important;
-}
-
-.cardButton:hover .cardButtonIcon svg {
-  color: var(--hei26-dongkerblue) !important;
-}
-
 .cardIcon {
   width: 16px;
   height: 16px;
@@ -371,11 +341,6 @@
 
   .viewAllButton {
     width: 100%;
-    display: flex;
   }
 
-  .viewAllButton > span:first-child {
-    flex: 1;
-    justify-content: center;
-  }
 }

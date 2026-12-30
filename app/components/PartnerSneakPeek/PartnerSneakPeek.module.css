@@ -1,16 +1,15 @@
 .section {
   width: 100%;
-  padding: clamp(3rem, 6vw, 5rem) 0.5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
   background: white;
-  font-family: var(--font-plus-jakarta-sans);
   position: relative;
   z-index: 5;
+  padding-inline: var(--page-edge);
 }
 
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1rem;
 }
 
 .header {
@@ -49,6 +48,6 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 3rem 0.5rem;
+    padding-block: 3rem;
   }
 }

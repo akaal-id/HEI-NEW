@@ -217,9 +217,9 @@ export default function AdminHeroDashboard() {
         )}
 
         {!isFormOpen && (
-          <button type="button" className={styles.addButton} onClick={startCreate}>
+          <Button variant="stroke" onClick={startCreate}>
             <Plus size={16} /> Add new slide
-          </button>
+          </Button>
         )}
       </section>
 

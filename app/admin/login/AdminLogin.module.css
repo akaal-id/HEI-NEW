@@ -20,7 +20,6 @@
 }
 
 .title {
-  font-family: var(--font-serif), serif;
   font-size: 1.75rem;
   color: var(--hei26-deepgreen);
   margin: 0;

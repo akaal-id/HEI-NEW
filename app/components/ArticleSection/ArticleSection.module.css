@@ -1,14 +1,14 @@
 .section {
   width: 100%;
-  padding: 6rem 0.5rem;
+  padding-block: 6rem;
   background: #F4F7F6;
-  font-family: var(--font-plus-jakarta-sans);
   z-index: 1;
   display: block;
   visibility: visible;
   opacity: 1;
   position: relative;
   overflow: hidden;
+  padding-inline: var(--page-edge);
 }
 
 /* Simple Intro Animations */
@@ -34,7 +34,6 @@
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1rem;
 }
 
 .header {
@@ -165,12 +164,6 @@
   margin: 1rem 0;
 }
 
-.readMoreButton {
-  align-self: flex-start;
-  margin-top: -1rem;
-  margin-left: -1.5rem;
-}
-
 @media (max-width: 1024px) {
   .articlesGrid {
     grid-template-columns: repeat(2, 1fr);
@@ -180,11 +173,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 3rem 0.5rem;
-  }
-
-  .container {
-    padding: 0 1rem;
+    padding-block: 3rem;
   }
 
   .header {
@@ -200,7 +189,6 @@
 
   .moreButton {
     width: 100%;
-    justify-content: flex-start;
   }
 
   .articlesGrid {
@@ -253,11 +241,5 @@
 
   .divider {
     margin: 0.75rem 0;
-  }
-
-  .readMoreButton {
-    margin-top: 0;
-    margin-left: -1.5rem;
-    align-self: flex-start;
   }
 }

@@ -4,7 +4,6 @@
   width: 100%;
   padding: clamp(3rem, 6vw, 4rem);
   background: var(--hei26-linearblue);
-  font-family: var(--font-plus-jakarta-sans);
   overflow-x: clip;
 }
 
@@ -471,53 +470,8 @@
   gap: 1rem;
 }
 
-/* Force white color for Explore Opportunities button text */
-.tertiaryButton :global(.text),
-.tertiaryButton .tertiaryButtonText {
-  color: white !important;
-  background: transparent !important;
-  border: 1px solid white !important;
-  padding: 12px 24px !important;
-}
-
-.tertiaryButton:hover :global(.text),
-.tertiaryButton:hover .tertiaryButtonText {
-  color: var(--hei26-turquoise) !important;
-}
-
-.tertiaryButton:hover .iconContainer {
-  background: var(--hei26-turquoise) !important;
-}
-
-.tertiaryButton:hover .iconContainer .icon {
-  color: white !important;
-}
-
 .button {
   flex-shrink: 0;
-}
-
-/* Yellow Secondary Button Override */
-.yellowSecondaryText {
-  color: white !important;
-}
-
-.button:hover .yellowSecondaryText {
-  color: #E6B800 !important;
-}
-
-.yellowSecondaryIcon {
-  border-color: white !important;
-}
-
-.yellowSecondaryIcon svg {
-  color: white !important;
-  stroke: white !important;
-}
-
-.button:hover .yellowSecondaryIcon svg {
-  color: white !important;
-  stroke: white !important;
 }
 
 .valueContainer {

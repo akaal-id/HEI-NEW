@@ -1,73 +1,40 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import type { CSSProperties } from 'react';
+import { ARCS, DOTS, PETALS, TILES } from './logomark';
+import { usePageLoader } from './usePageLoader';
 import styles from './LoadingScreen.module.css';
 
-/** Covers the first paint only; hides as soon as the page is interactive. */
+/** The logo draws itself on the first page (css only, so it starts at once and always ends) and on every page change. */
 export default function LoadingScreen() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    const fadeTimeout = setTimeout(() => setIsLoading(false), 0);
-    const hideTimeout = setTimeout(() => setIsVisible(false), 300);
-    return () => {
-      clearTimeout(fadeTimeout);
-      clearTimeout(hideTimeout);
-    };
-  }, []);
-
-  if (!isVisible) return null;
+  const { phase, run } = usePageLoader();
 
   return (
-    <div className={`${styles.loadingScreen} ${!isLoading ? styles.fadeOut : ''}`}>
-      <div className={styles.contentContainer}>
-        <div className={styles.circlesContainer}>
-          {/* Layer 1 - Largest, slowest rotation */}
-          <div className={styles.circleLayer1}>
-            <Image
-              src="/D8-assets/circle_D8.svg"
-              alt="Loading Circle 1"
-              width={400}
-              height={400}
-              className={styles.circle}
-              priority
+    <div className={`${styles.screen} ${styles[phase]}`} aria-hidden="true">
+      <div className={styles.pulse}>
+        {/* A new key starts the drawing again. */}
+        <svg key={run} className={styles.logo} viewBox="0 0 1080 1080">
+          {[
+            { parts: TILES, className: styles.tile },
+            { parts: PETALS, className: styles.petal },
+            { parts: ARCS, className: styles.arc },
+          ].map(({ parts, className }) =>
+            parts.map(({ fill, d }) => (
+              <path key={d} d={d} fill={fill} stroke={fill} pathLength="1" className={className} />
+            )),
+          )}
+          {DOTS.map(({ fill, x, y }, n) => (
+            <circle
+              key={n}
+              cx={x}
+              cy={y}
+              r="12.7"
+              fill={fill}
+              className={styles.dot}
+              style={{ '--n': n, transformOrigin: `${x}px ${y}px` } as CSSProperties}
             />
-          </div>
-          
-          {/* Layer 2 - Medium, medium rotation */}
-          <div className={styles.circleLayer2}>
-            <Image
-              src="/D8-assets/circle_D8.svg"
-              alt="Loading Circle 2"
-              width={300}
-              height={300}
-              className={styles.circle}
-              priority
-            />
-          </div>
-          
-          {/* Layer 3 - Smallest, fastest rotation */}
-          <div className={styles.circleLayer3}>
-            <Image
-              src="/D8-assets/circle_D8.svg"
-              alt="Loading Circle 3"
-              width={200}
-              height={200}
-              className={styles.circle}
-              priority
-            />
-          </div>
-        </div>
-        <div className={styles.loadingText}>
-          connecting globally
-          <span className={styles.dots}>
-            <span className={styles.dot}>.</span>
-            <span className={styles.dot}>.</span>
-            <span className={styles.dot}>.</span>
-          </span>
-        </div>
+          ))}
+        </svg>
       </div>
     </div>
   );

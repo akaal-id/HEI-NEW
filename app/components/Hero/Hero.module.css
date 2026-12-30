@@ -1,224 +1,372 @@
 .hero {
+  --q: 0;
+  --k: 0;
+  --m: 0;
+  --sink: 0px;
+  --in: 0;
+  --out: 0;
+  --lift: 0px;
   position: relative;
-  height: 170svh;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  /* Shows below the stage while it lifts. */
+  background: rgb(var(--hero-floor));
 }
 
+/* Pinned by Hero.tsx once its bottom edge is in view. */
 .stage {
-  --p: 0;
-  --mx: 0;
-  --my: 0;
-  --building-width: 106vw;
-  --building-top: calc(5rem + 9svh);
-  --sign-width: min(80vw, 125svh);
-  --copy-height: 9.5rem;
   position: sticky;
   top: 0;
-  height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(#a9d6d3 0%, #d8eeeb 32%, #f4faf9 60%);
-}
-
-/* Back to front: headline, building, haze, sign, copy. */
-.headline,
-.building,
-.sign {
-  position: absolute;
-  left: 50%;
-  will-change: transform;
-}
-
-/* Sits behind the building, so masts and roof cover it as it sinks. */
-.headline {
-  top: calc(5rem + 7svh);
-  width: 100%;
-  margin: 0;
-  color: var(--hei26-deepgreen);
-  font-size: min(6.4vw, 7.5rem, 15svh);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  text-align: center;
-  white-space: nowrap;
-  transform: translate3d(calc(-50% + var(--mx) * 0.25rem), calc(var(--p) * 45svh), 0);
-}
-
-.building {
-  top: var(--building-top);
-  width: var(--building-width);
-  aspect-ratio: 2492 / 1364;
-  transform-origin: 50% 45%;
-  transform: translate3d(calc(-50% + var(--mx) * -0.4rem), calc(var(--my) * -0.2rem), 0) scale(calc(1 + var(--p) * 0.18));
-}
-
-/* Focus pull: the sharp copy fades in before the soft one fades out, so the building never turns see-through. */
-.buildingSoft {
-  opacity: calc(2 - var(--p) * 4);
-}
-
-.buildingSharp {
-  opacity: calc(var(--p) * 4);
-}
-
-/* Air between the building and the sign, then the floor the copy sits on. */
-.haze {
-  position: absolute;
-  inset: 0;
+  transform: translate3d(0, var(--lift), 0);
+  --nav: 5rem;
+  --scene-width: 106vw;
+  /* Distance from the bottom up to the roof line. */
+  --roof: calc(var(--scene-width) * 0.41);
+  padding-top: var(--nav);
   background:
-    linear-gradient(transparent calc(100% - var(--copy-height) - 9rem), var(--hei26-deepgreen) calc(100% - var(--copy-height) + 2rem)),
-    linear-gradient(transparent 38%, rgba(216, 238, 235, 0.42) 66%, transparent 86%);
+    linear-gradient(rgb(var(--hero-floor)) 0 0) bottom / 100% 4px no-repeat,
+    linear-gradient(to top, #e2f1ef var(--roof), #f2f9f8 calc(var(--roof) + 14rem), #fbfdfd calc(var(--roof) + 28rem));
 }
 
-.sign {
-  bottom: calc(var(--copy-height) - 0.5rem);
-  width: var(--sign-width);
-  aspect-ratio: 2360 / 556;
-  transform-origin: 50% 70%;
-  transform: translate3d(calc(-50% + var(--mx) * -1.5rem), calc(var(--p) * 30svh + var(--my) * -0.6rem), 0) scale(calc(1 + var(--p) * 1.1));
-}
-
-.sign::before {
+/* The teal page guides vanish against the teal building, so a light line runs under them here. */
+.stage::after {
   content: '';
   position: absolute;
-  inset: 72% -4% -14%;
-  background: radial-gradient(closest-side, rgba(4, 41, 41, 0.85), transparent);
-}
-
-.signSharp {
-  opacity: calc(3 - var(--p) * 5);
-}
-
-.signSoft {
-  opacity: calc(var(--p) * 5 - 0.5);
+  inset: 55svh var(--guide-edge) 0;
+  border-inline: 1px solid rgba(255, 255, 255, 0.6);
+  mask-image: linear-gradient(#000 calc(100% - 10rem), transparent);
+  pointer-events: none;
 }
 
 .copy {
-  position: absolute;
-  inset: auto 0 0;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--container-max);
-  min-height: var(--copy-height);
-  margin-inline: auto;
-  padding: 0 var(--container-pad) 1.5rem;
-  color: #fff;
-  opacity: calc(1 - var(--p) * 6);
+  padding: clamp(2.5rem, 7svh, 6rem) var(--page-edge) 0;
+  color: var(--hei26-deepgreen);
+  opacity: calc(1 - var(--out));
+  filter: blur(calc(var(--out) * 1.5rem));
+  will-change: opacity, filter;
 }
 
-/* Faded out: no longer clickable or focusable. */
-.stage[data-moved] .copy {
+/* Scrolls slower than the building and sits behind it, so the roof covers the text on the way out. */
+.copy > * {
+  will-change: transform;
+  transform: translate3d(0, var(--sink), 0);
+}
+
+.hero[data-copy-gone] .copy {
   visibility: hidden;
 }
 
-.intro {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--hei26-skyblue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.intro p {
-  max-width: 21rem;
+.headline {
   margin: 0;
-  font-size: 1.0625rem;
+  font-size: min(6.4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* The highlighted half of the headline and of the theme. */
+.headline span,
+.themeTitle span + span {
+  background: linear-gradient(90deg, var(--hei26-deepgreen), #1a8a8a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+  font-weight: 600;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-block: 1.25rem 1.75rem;
+}
+
+.info p {
+  max-width: 36rem;
+  margin: 0;
   line-height: 1.5;
+  text-align: center;
 }
 
 .details {
   display: flex;
-  gap: 2rem;
   margin: 0;
-  padding: 0;
+  padding: 1rem 0;
+  border-block: 1px solid rgba(10, 63, 63, 0.14);
   list-style: none;
 }
 
 .details li {
   display: flex;
+  align-items: center;
   gap: 0.75rem;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
+.details li + li {
+  margin-left: 2rem;
+  padding-left: 2rem;
+  border-left: 1px solid rgba(10, 63, 63, 0.25);
+}
+
 .details svg {
   flex: none;
-  width: 1.375rem;
-  height: 1.375rem;
-  color: var(--hei26-turquoise);
+  box-sizing: content-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0.625rem;
+  border-radius: 50%;
+  /* Or the round shape also cuts the corners off the icon. */
+  overflow: visible;
+  background: rgba(21, 122, 122, 0.12);
+  color: var(--hei26-skyblue);
 }
 
 .details strong {
   display: block;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   white-space: nowrap;
 }
 
-@media (max-width: 1100px) {
-  .stage {
-    --copy-height: 14rem;
-    --building-width: max(106vw, 132svh);
-    --sign-width: 104vw;
-  }
+/* Sets the hero height: the picture is always shown down to its floor. */
+.scene {
+  position: relative;
+  left: 50%;
+  width: var(--scene-width);
+  aspect-ratio: 2492 / 1364;
+  margin: 1rem 0 0 calc(var(--scene-width) / -2);
+  pointer-events: none;
+}
 
-  .copy {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 1.5rem;
+/* The floor melts into its own colour, which fades out over the next section (BusinessMatchingHome). */
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 91% 0 0;
+  background: linear-gradient(transparent, rgb(var(--hero-floor) / 0.45) 50%, rgb(var(--hero-floor)) 85%);
+}
+
+/*
+ * One camera moving forward. Everything grows from the same eye level (55% of the picture) by 1 / (1 - k * y),
+ * where y is how far its foot is below eye level: building 21%, sign 37.2%. The floor gets the same formula per
+ * pixel through matrix3d, so the ground under the sign always moves exactly with the sign.
+ */
+.camera,
+.building,
+.floor,
+.sign {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 55%;
+}
+
+/* Tilts down to keep the growing sign in frame. */
+.camera {
+  transform: translate3d(0, calc(var(--q) * -15%), 0);
+  /* Cuts the picture under the solid part of .scene::after, or a hairline of it shows at the stage's edge. */
+  clip-path: inset(-100% 0 calc(var(--q) * -15% + 2px));
+}
+
+.building {
+  will-change: transform;
+  transform: scale(calc(1 / (1 - var(--q) * 0.1613))) translateX(calc(var(--m) * 11.5%));
+}
+
+.floor {
+  will-change: transform;
+  mask-image: linear-gradient(transparent 75.4%, #000 76.4%);
+  transform: matrix3d(1, 0, 0, 0, var(--m), 1, 0, calc(var(--k) * -1), 0, 0, 1, 0, 0, 0, 0, 1);
+}
+
+.sign {
+  transform: scale(calc(1 / (1 - var(--q) * 0.2857))) translateX(calc(var(--m) * 20.4%));
+}
+
+/* Depth of field: the building blurs as the camera nears the sign, the floor sharpens towards it. */
+.soft {
+  opacity: var(--q);
+}
+
+.floor .soft {
+  mask-image: linear-gradient(#000 76%, transparent 88%);
+}
+
+/* Spot and size of the sign in the original picture. */
+.signBox {
+  position: absolute;
+  left: 23%;
+  bottom: 6%;
+  width: 54%;
+  aspect-ratio: 2360 / 556;
+}
+
+/* Contact shadow: a tight dark line under the base plus a wide soft one. */
+.signBox::before {
+  content: '';
+  position: absolute;
+  inset: 80% -3% -10%;
+  background:
+    radial-gradient(50% 14% at 50% 45%, rgba(2, 26, 26, 0.9), transparent),
+    radial-gradient(closest-side, rgba(4, 41, 41, 0.7), transparent);
+}
+
+/* Mirror image on the glossy floor, joined to the base line at 92.4%. */
+.signBox .reflection {
+  top: 84.8% !important;
+  opacity: 0.35;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(transparent 50%, #000 92%);
+}
+
+.theme {
+  position: absolute;
+  /* Set by Hero.tsx to land in the middle of the screen. */
+  top: var(--theme-y, 36.5%);
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100vw - 3rem);
+  margin-inline: auto;
+  padding: 2.5rem 3.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem rgba(4, 41, 41, 0.3);
+  color: var(--hei26-deepgreen);
+  text-align: center;
+  opacity: var(--in);
+  filter: blur(calc((1 - var(--in)) * 1.5rem));
+  transform: translateY(calc(-50% + (1 - var(--in)) * 3rem));
+  will-change: opacity, filter, transform;
+}
+
+.themeEyebrow {
+  margin: 0 0 1rem;
+  color: var(--hei26-skyblue);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.themeTitle {
+  margin: 0;
+  font-size: clamp(1.375rem, 2.7vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.themeTitle span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Never breaks after the hyphen. */
+.themeTitle b {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+.themeCta {
+  margin-top: 1.75rem;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-theme-shown]) .themeCta {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme {
+    --in: 1;
+  }
+}
+
+/* Upright tablets: a bigger picture, so the hero fills the screen. */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .stage {
+    --scene-width: 160vw;
   }
 }
 
 @media (max-width: 768px) {
+  .theme {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .themeEyebrow {
+    margin-bottom: 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .themeTitle span {
+    display: inline;
+  }
+
+  .themeCta {
+    margin-top: 1.125rem;
+  }
+
   .stage {
-    /* Text plus the fixed bottom navigation bar. */
-    --copy-height: calc(18.75rem + env(safe-area-inset-bottom, 0px));
-    --building-width: 210vw;
-    --building-top: calc(4.25rem + 9svh);
-    --sign-width: 190vw;
+    --nav: 4.25rem;
+    --scene-width: 200vw;
   }
 
   .headline {
-    top: calc(4.25rem + 4svh);
-    font-size: min(12vw, 9svh);
+    font-size: 10.5vw;
   }
 
   .headline span {
     display: block;
   }
 
-  .copy {
-    justify-content: flex-start;
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .intro {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .intro p {
-    font-size: 1rem;
+  .details li + li {
+    margin-left: 1rem;
+    padding-left: 1rem;
   }
 
   .details {
-    gap: 1rem;
+    width: 100%;
   }
 
   .details li {
+    flex: 1 1 0;
+    gap: 0.5rem;
     font-size: 0.75rem;
   }
 
   .details strong {
     font-size: 0.875rem;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .hero {
-    height: 100svh;
+  /* Month and year under the days, like the address under the venue. */
+  .details strong span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
   }
 }

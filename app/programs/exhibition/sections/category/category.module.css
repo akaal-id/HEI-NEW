@@ -1,8 +1,8 @@
 .section {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: #ffffff;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .container {

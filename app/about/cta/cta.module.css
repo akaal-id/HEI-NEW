@@ -1,11 +1,11 @@
 .section {
   position: relative;
   width: 100%;
-  padding: clamp(4rem, 8vw, 7rem) 2rem;
+  padding-block: clamp(4rem, 8vw, 7rem);
   background: var(--hei26-linearblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
   isolation: isolate;
+  padding-inline: var(--page-edge);
 }
 
 .section::before {
@@ -247,7 +247,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: clamp(3rem, 8vw, 4.5rem) 1rem;
+    padding-block: clamp(3rem, 8vw, 4.5rem);
   }
 
   .container {
@@ -275,7 +275,7 @@
 
 @media (max-width: 480px) {
   .section {
-    padding: 2.5rem 0.85rem;
+    padding-block: 2.5rem;
   }
 
   .statsRow {

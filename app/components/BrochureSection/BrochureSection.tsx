@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
-import { Mail, Download, CheckCircle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import styles from './BrochureSection.module.css';
 import Button from '../Button/Button';
 import { useEmailLead } from '../../hooks/useEmailLead';
@@ -160,7 +160,6 @@ export default function BrochureSection({
               <Button
                 type={isSuccess ? 'button' : 'submit'}
                 variant="primary"
-                icon={isSuccess ? Download : Mail}
                 onClick={isSuccess ? handleDownload : undefined}
                 disabled={isSuccess ? false : submitDisabled}
                 className={styles.actionButton}
@@ -180,13 +179,9 @@ export default function BrochureSection({
               )}
 
               {isSuccess && (
-                <button
-                  type="button"
-                  className={styles.linkButton}
-                  onClick={resetForm}
-                >
+                <Button variant="tertiary" className={styles.linkButton} onClick={resetForm}>
                   Use a different email
-                </button>
+                </Button>
               )}
 
               <p id="brochure-helper" className={styles.helperText}>

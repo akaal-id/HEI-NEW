@@ -27,10 +27,10 @@
    ===================================================================== */
 .introSection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 9rem);
   background: var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
+  padding-inline: var(--page-edge);
 }
 
 .introInner {
@@ -124,7 +124,7 @@
 
 @media (max-width: 480px) {
   .introSection {
-    padding: 3.5rem 1rem;
+    padding-block: 3.5rem;
   }
 }
 
@@ -133,9 +133,9 @@
    ===================================================================== */
 .whySection {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: #ffffff;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .whyContainer {
@@ -272,9 +272,9 @@
    ===================================================================== */
 .targetSection {
   width: 100%;
-  padding: 0 clamp(1.25rem, 4vw, 3rem) clamp(5rem, 10vw, 8rem);
+  padding-block: 0 clamp(5rem, 10vw, 8rem);
   background: #ffffff;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  padding-inline: var(--page-edge);
 }
 
 .targetContainer {

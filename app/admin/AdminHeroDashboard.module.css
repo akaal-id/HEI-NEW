@@ -9,7 +9,6 @@
 }
 
 .title {
-  font-family: var(--font-serif), serif;
   font-size: 1.75rem;
   color: var(--hei26-deepgreen);
   margin: 0 0 0.25rem;
@@ -104,24 +103,6 @@
 .rowActions button:disabled {
   opacity: 0.35;
   cursor: not-allowed;
-}
-
-.addButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.85rem;
-  border: 1px dashed rgba(15, 92, 92, 0.35);
-  border-radius: 14px;
-  background: transparent;
-  color: var(--hei26-skyblue);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.addButton:hover {
-  background: var(--hei26-cream);
 }
 
 .form {

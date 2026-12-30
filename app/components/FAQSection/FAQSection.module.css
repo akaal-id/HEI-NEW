@@ -1,19 +1,18 @@
 .section {
   width: 100%;
-  padding: 0 0.5rem 6rem 0.5rem;
+  padding-block: 0 6rem;
   background: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans);
   z-index: 1;
   display: block;
   visibility: visible;
   opacity: 1;
   position: relative;
+  padding-inline: var(--page-edge);
 }
 
 .container {
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1rem;
   display: flex;
   flex-direction: column;
   gap: 4rem;
@@ -67,33 +66,6 @@
 
 .contactButton {
   width: fit-content;
-  flex-shrink: 0;
-}
-
-.contactSalesLink {
-  display: flex;
-  align-items: center;
-  /* gap: 0.5rem; */
-  color: white;
-  text-decoration: none;
-  font-size: clamp(14px, 1.6vw, 16px);
-  font-weight: 500;
-  transition: opacity 0.3s ease;
-  flex-shrink: 0;
-}
-
-.contactSalesLink:hover {
-  opacity: 0.8;
-}
-
-.contactSalesIcon {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--hei26-skyblue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
 }
 
@@ -222,34 +194,6 @@
   margin-top: 2.5rem;
 }
 
-.viewAllLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.04);
-  color: white;
-  font-size: clamp(14px, 1.4vw, 16px);
-  font-weight: 500;
-  text-decoration: none;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.viewAllLink:hover {
-  background: var(--hei26-linearyellow);
-  border-color: transparent;
-  color: var(--hei26-deepgreen);
-  transform: translateY(-2px);
-}
-
-.viewAllIcon {
-  width: 18px;
-  height: 18px;
-  stroke-width: 2;
-}
-
 @media (max-width: 1024px) {
   .container {
     grid-template-columns: 1fr;
@@ -259,11 +203,10 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 3rem 0.5rem;
+    padding-block: 3rem;
   }
 
   .container {
-    padding: 0 1rem;
     gap: 2rem;
     display: flex;
     flex-direction: column;
@@ -298,12 +241,6 @@
 
   .contactButton {
     width: 100%;
-    justify-content: flex-start;
-  }
-
-  .contactSalesLink {
-    width: 100%;
-    justify-content: flex-start;
   }
 
   .faqList {

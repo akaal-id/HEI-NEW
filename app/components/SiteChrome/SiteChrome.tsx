@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import Navbar from '../Navbar/Navbar';
+import Navbar, { EXHIBITOR_PATH } from '../Navbar/Navbar';
 import Footer from '../Footer/Footer';
 import MobileBottomNav from '../MobileBottomNav/MobileBottomNav';
 import ContactButton from '../ContactButton/ContactButton';
@@ -19,9 +19,10 @@ interface SiteChromeProps {
  * Elsewhere, each piece is toggled by the admin-editable settings from /admin/components. */
 export default function SiteChrome({ children, settings }: SiteChromeProps) {
   const pathname = usePathname();
-  const isAdminRoute = pathname?.startsWith('/admin') ?? false;
+  // The registration keeps the navbar and page lines, without the parts that lead away from it.
+  const isRegistration = pathname === EXHIBITOR_PATH;
 
-  if (isAdminRoute) {
+  if (pathname?.startsWith('/admin')) {
     return <>{children}</>;
   }
 
@@ -29,20 +30,20 @@ export default function SiteChrome({ children, settings }: SiteChromeProps) {
     <>
       <SmoothScroll />
       <LoadingScreen />
-      {settings.navbarVisible && (
+      <div className="page-guides" aria-hidden="true" />
+      {(settings.navbarVisible || isRegistration) && (
         <Navbar
           navMenu={settings.navMenu}
           registerButtonVisible={settings.registerButtonVisible}
         />
       )}
       {children}
-      {settings.footerVisible && <Footer />}
-      {settings.navbarVisible && <MobileBottomNav />}
-      <ScrollToTop />
+      {settings.footerVisible && !isRegistration && <Footer />}
+      {settings.navbarVisible && !isRegistration && <MobileBottomNav />}
+      {!isRegistration && <ScrollToTop />}
       <ContactButton
-        contactVisible={settings.sidebarContactVisible}
-        guideVisible={settings.sidebarGuideVisible}
-        scheduleVisible={settings.sidebarScheduleVisible}
+        guideVisible={settings.sidebarGuideVisible && !isRegistration}
+        scheduleVisible={settings.sidebarScheduleVisible && !isRegistration}
       />
     </>
   );

@@ -5,8 +5,9 @@ import Image from 'next/image';
 import ArticleCard from '../ArticleCard/ArticleCard';
 import ArticleHeroSlider from '../ArticleHeroSlider/ArticleHeroSlider';
 import MediaCarousel from '../MediaCarousel/MediaCarousel';
-import { Search, Filter, ArrowUpDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Search, Filter, ArrowUpDown, X } from 'lucide-react';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
+import Button from '../Button/Button';
 import styles from './ArticlesMediaPage.module.css';
 
 interface Article {
@@ -326,15 +327,15 @@ export default function ArticlesMediaPage() {
             {/* Pagination */}
             {filteredArticles.length > ARTICLES_PER_PAGE && (
               <div className={styles.pagination}>
-                <button
-                  className={styles.paginationButton}
+                <Button
+                  variant="stroke"
+                  size="sm"
                   onClick={() => handlePageChange(currentPage - 1)}
                   disabled={currentPage === 1}
-                  aria-label="Previous page"
+                  ariaLabel="Previous page"
                 >
-                  <ChevronLeft className={styles.paginationIcon} />
-                  <span>Previous</span>
-                </button>
+                  Previous
+                </Button>
                 
                 <div className={styles.paginationNumbers}>
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
@@ -366,15 +367,15 @@ export default function ArticlesMediaPage() {
                   })}
                 </div>
                 
-                <button
-                  className={styles.paginationButton}
+                <Button
+                  variant="stroke"
+                  size="sm"
                   onClick={() => handlePageChange(currentPage + 1)}
                   disabled={currentPage === totalPages}
-                  aria-label="Next page"
+                  ariaLabel="Next page"
                 >
-                  <span>Next</span>
-                  <ChevronRight className={styles.paginationIcon} />
-                </button>
+                  Next
+                </Button>
               </div>
             )}
           </div>

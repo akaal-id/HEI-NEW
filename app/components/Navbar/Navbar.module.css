@@ -5,8 +5,7 @@
   --nav-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --nav-time: 0.6s;
   /* Lines the navbar and sidebar up with the page content on wide screens. */
-  --nav-edge: max(var(--container-pad), calc((100vw - var(--container-max)) / 2));
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
+  --nav-edge: calc(max(clamp(0.5rem, 2vw, 1.5rem), (100vw - var(--container-max)) / 2) + var(--container-pad));
 }
 
 .navbar {
@@ -24,6 +23,51 @@
     color 0.4s ease,
     border-color 0.4s ease,
     z-index 0s var(--nav-time);
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  inset: 0 var(--guide-edge);
+  border-inline: var(--guide-line);
+  pointer-events: none;
+  opacity: var(--own-lines, 1);
+  transition: opacity 0.4s ease;
+}
+
+/* Carries the left line on through the open sidebar. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 100% var(--guide-edge) auto;
+  height: calc(100dvh - var(--nav-height));
+  border-left: var(--guide-line);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--nav-time) ease;
+}
+
+.open::before {
+  opacity: 1;
+}
+
+/* At the very top of the home hero; white again while one of its items is hovered or focused. */
+.transparent {
+  /* The page's own side lines show through. */
+  --own-lines: 0;
+  background: transparent;
+}
+
+.transparent:has(:focus-visible) {
+  --own-lines: 1;
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .transparent:has(:is(a, button):hover) {
+    --own-lines: 1;
+    background: #fff;
+  }
 }
 
 .hidden {
@@ -45,7 +89,7 @@
   align-items: center;
   gap: 0.75rem;
   height: 100%;
-  padding-inline: var(--nav-edge);
+  padding-inline: var(--page-edge);
 }
 
 /* Two strips that cross into an X */
@@ -74,11 +118,11 @@
   transform: translateY(0.25rem);
 }
 
-.open .strip {
+:is(.open, .exit) .strip {
   transform: rotate(45deg);
 }
 
-.open .strip + .strip {
+:is(.open, .exit) .strip + .strip {
   transform: rotate(-45deg);
 }
 
@@ -92,34 +136,9 @@
   filter: brightness(0) invert(1);
 }
 
-.cta {
+.bar .cta {
   grid-column: 3;
   justify-self: end;
-  padding: 0.7rem 1.4rem;
-  border: 1px solid var(--hei26-dongkerblue);
-  border-radius: 10rem;
-  background: var(--hei26-dongkerblue);
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.cta:hover {
-  background: var(--hei26-skyblue);
-  border-color: var(--hei26-skyblue);
-}
-
-.open .cta {
-  background: transparent;
-  border-color: #fff;
-}
-
-.open .cta:hover {
-  background: #fff;
-  color: var(--hei26-nightgreen);
 }
 
 .backdrop {
@@ -259,6 +278,11 @@
     padding-right: var(--container-pad);
   }
 
+  /* The sidebar fills the screen here, so it gets both lines. */
+  .navbar::before {
+    border-right: var(--guide-line);
+  }
+
   /* Sized so the logo still fits dead centre on a 360px-wide phone. */
   .bar {
     gap: 0.5rem;
@@ -268,14 +292,33 @@
     height: 1.75rem;
   }
 
-  .cta {
-    padding: 0.5rem 0.75rem;
+  .bar .cta {
+    height: 2.25rem;
+    padding-inline: 0.75rem;
     font-size: 0.75rem;
+  }
+
+  /* No room for the arrow beside the centred logo. */
+  .cta svg {
+    display: none;
+  }
+}
+
+/* Keeps the logo centred beside "Contact Us" on the narrowest phones. */
+@media (max-width: 23.4375rem) {
+  .bar {
+    gap: 0.25rem;
+  }
+
+  .bar .cta {
+    padding-inline: 0.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .navbar,
+  .navbar::before,
+  .navbar::after,
   .backdrop,
   .sidebar,
   .strip,

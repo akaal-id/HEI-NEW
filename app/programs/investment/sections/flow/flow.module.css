@@ -4,11 +4,11 @@
 
 .section {
   width: 100%;
-  padding: clamp(5rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 8rem);
   background: var(--hei26-dongkerblue);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
   position: relative;
+  padding-inline: var(--page-edge);
 }
 
 .section::before {

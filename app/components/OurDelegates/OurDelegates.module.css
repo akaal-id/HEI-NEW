@@ -2,7 +2,6 @@
   position: relative;
   width: 100%;
   padding: clamp(4.5rem, 8vw, 7rem) 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   background:
     radial-gradient(
       90% 70% at 0% 0%,

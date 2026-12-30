@@ -30,6 +30,8 @@ html:has(body[style*="overflow: hidden"]) {
   --hei26-gold: #E6B800;
   --hei26-amber: #F2A900;
   --hei26-gold-soft: #F6D86B;
+  /* Average colour of the home hero's floor at its bottom edge. */
+  --hero-floor: 60 135 132;
 
   /* Secondary accent — warm terracotta/coral (teal's complement) for contrast & depth */
   --hei26-coral: #E2725B;
@@ -43,28 +45,48 @@ html:has(body[style*="overflow: hidden"]) {
   /* Layout */
   --container-max: 80rem;
   --container-pad: clamp(1rem, 4vw, 2.5rem);
+  --guide-line: 1px solid rgba(95, 160, 160, 0.3);
+  /* Side guide lines: --guide-edge is where they run, --page-edge is where content starts.
+     Percentages resolve against the element, so use both on full-width elements only. */
+  --guide-edge: max(clamp(0.5rem, 2vw, 1.5rem), 50% - var(--container-max) / 2);
+  --page-edge: calc(var(--guide-edge) + var(--container-pad));
 }
 
 /* stylelint-disable-next-line unknownAtRules */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-lora);
-  --font-editorial-sans: var(--font-mulish);
+  --font-sans: var(--font-body);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-body), sans-serif;
   overflow-x: clip;
+}
+
+/* The only two fonts of the site: this one for headlines, the body font for everything else. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-headline), sans-serif;
 }
 
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* Hairlines marking the content width down to the footer; the navbar draws its own on top. */
+.page-guides {
+  position: fixed;
+  inset: 0 var(--guide-edge);
+  z-index: 49;
+  border-inline: var(--guide-line);
+  pointer-events: none;
 }
 
 #modal-root {
@@ -77,17 +99,6 @@ body {
    while section backgrounds remain full-bleed. */
 .hei-container {
   width: 100%;
-  max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--container-pad);
-  box-sizing: border-box;
-}
-
-/* Editorial / Jardin Secret typography */
-.font-editorial-sans {
-  font-family: var(--font-mulish), sans-serif;
-}
-
-.font-editorial-serif {
-  font-family: var(--font-lora), serif;
+  padding-inline: var(--page-edge);
 }

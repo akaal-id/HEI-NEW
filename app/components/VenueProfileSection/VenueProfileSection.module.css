@@ -1,9 +1,8 @@
 .section {
   position: relative;
   width: 100%;
-  padding: 6rem 2rem;
+  padding: 6rem var(--page-edge);
   isolation: isolate;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   min-height: 50rem;
   display: flex;
   align-items: center;
@@ -35,7 +34,7 @@
 
 .container {
   position: relative;
-  width: min(1220px, 100%);
+  width: 100%;
   margin: 0 auto;
   height: 100%;
 }
@@ -150,7 +149,7 @@
 
 @media (max-width: 1024px) {
   .section {
-    padding: 5rem 1.5rem;
+    padding-block: 5rem;
   }
 
   .gridCard {
@@ -167,7 +166,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 4rem 2rem;
+    padding-block: 4rem;
   }
 
   .container {
@@ -220,8 +219,4 @@
     width: 100%;
   }
 
-  .buttonRow a > span:first-child {
-    flex: 1;
-    justify-content: center;
-  }
 }

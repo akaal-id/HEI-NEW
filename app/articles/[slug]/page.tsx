@@ -15,9 +15,9 @@ export const revalidate = 0; // Always fetch fresh data
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }> | { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+  const resolvedParams = await params;
   
   if (!resolvedParams?.slug || resolvedParams.slug === 'undefined') {
     return {
@@ -98,10 +98,9 @@ export async function generateMetadata({
 export default async function ArticlePage({
   params,
 }: {
-  params: Promise<{ slug: string }> | { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  // Handle both Promise and direct params (Next.js 15+ uses Promise)
-  const resolvedParams = await (params instanceof Promise ? params : Promise.resolve(params));
+  const resolvedParams = await params;
   
   // Validate params object and slug property
   if (!resolvedParams || typeof resolvedParams !== 'object') {

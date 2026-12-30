@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, Users, TrendingUp } from 'lucide-react';
+import { Users, TrendingUp } from 'lucide-react';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
-import buttonStyles from '../../components/Button/Button.module.css';
+import Button from '../../components/Button/Button';
 import styles from './cta.module.css';
 
 const STATS = [
@@ -90,15 +90,7 @@ export default function Cta() {
             Be part of this historic momentum. Take your place in the global halal ecosystem and
             expand your business reach with us.
           </p>
-          <a
-            href="#contact"
-            className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.ctaButton}`}
-          >
-            <span className={buttonStyles.text}>Contact Us</span>
-            <div className={buttonStyles.iconContainer}>
-              <ArrowUpRight className={buttonStyles.icon} />
-            </div>
-          </a>
+          <Button href="#contact" variant="yellow" className={styles.ctaButton}>Contact Us</Button>
         </div>
       </div>
     </section>

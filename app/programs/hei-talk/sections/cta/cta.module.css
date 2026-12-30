@@ -5,7 +5,7 @@
 .section {
   position: relative;
   width: 100%;
-  padding: clamp(6rem, 12vw, 10rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(6rem, 12vw, 10rem);
   background:
     radial-gradient(
       110% 120% at 100% 0%,
@@ -13,9 +13,9 @@
       transparent 55%
     ),
     var(--hei26-deepgreen);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
   isolation: isolate;
+  padding-inline: var(--page-edge);
 }
 
 /* ─── DECORATION ─── */
@@ -81,7 +81,6 @@
 }
 
 .titleAccent {
-  font-family: var(--font-lora), serif;
   font-style: italic;
   font-weight: 500;
   background: linear-gradient(95deg, var(--hei26-gold-soft) 0%, var(--hei26-amber) 80%);

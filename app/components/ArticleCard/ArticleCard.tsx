@@ -116,7 +116,7 @@ export default function ArticleCard({ article, index = 0, variant = 'home' }: Ar
         <div className={styles.divider}></div>
         <Button 
           href={articleUrl}
-          variant="secondary"
+          variant="tertiary"
           className={styles.readMoreButton}
         >
           Read More

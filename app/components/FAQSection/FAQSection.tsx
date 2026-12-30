@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { runAnimeReveal } from '../../lib/animeReveal';
 import styles from './FAQSection.module.css';
-import { ChevronDown, ArrowUpRight } from 'lucide-react';
-import buttonStyles from '../Button/Button.module.css';
+import { ChevronDown } from 'lucide-react';
+import Button from '../Button/Button';
 import { faqItems, HOMEPAGE_FAQ_LIMIT } from '../../data/faq';
 
 interface FAQSectionProps {
@@ -71,28 +71,8 @@ export default function FAQSection({
           <h2 className={styles.title}>{title}</h2>
           <p className={styles.description}>{description}</p>
           <div className={styles.buttonGroup}>
-            <a 
-              href="https://wa.me/62895428247935" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonStyles.button} ${buttonStyles.primary} ${styles.contactButton}`}
-            >
-              <span className={buttonStyles.text}>Contact Marketing</span>
-              <div className={buttonStyles.iconContainer}>
-                <ArrowUpRight className={buttonStyles.icon} />
-              </div>
-            </a>
-            <a 
-              href="https://wa.me/62895403824515" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${buttonStyles.button} ${buttonStyles.yellow} ${styles.contactSalesLink}`}
-            >
-              <span className={buttonStyles.text}>Contact Sales</span>
-              <div className={buttonStyles.iconContainer}>
-                <ArrowUpRight className={buttonStyles.icon} />
-              </div>
-            </a>
+            <Button href="https://wa.me/62895428247935" variant="primary" onDark className={styles.contactButton}>Contact Marketing</Button>
+            <Button href="https://wa.me/62895403824515" variant="yellow" className={styles.contactButton}>Contact Sales</Button>
           </div>
         </div>
 
@@ -123,10 +103,9 @@ export default function FAQSection({
 
         {showViewAll && faqItems.length > visibleItems.length && (
           <div className={styles.viewAllWrapper}>
-            <a href="/faq" className={styles.viewAllLink}>
-              <span>View all {faqItems.length} questions</span>
-              <ArrowUpRight className={styles.viewAllIcon} />
-            </a>
+            <Button href="/faq" variant="stroke" onDark>
+              View all {faqItems.length} questions
+            </Button>
           </div>
         )}
       </div>

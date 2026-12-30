@@ -40,9 +40,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Registration forms and the Cultural Festival were removed; old links go home.
+      // Only the exhibitor registration came back; links to the other removed forms and the Cultural Festival go home.
       ...[
-        '/register/:path*',
+        '/register',
+        '/register/:path((?!exhibitor$).+)',
         '/ots',
         '/programs/hei-talk/register',
         '/programs/culture-festival/:path*',

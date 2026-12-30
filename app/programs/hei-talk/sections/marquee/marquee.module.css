@@ -7,7 +7,6 @@
   overflow: hidden;
   background: var(--hei26-linearyellow);
   padding: clamp(0.8rem, 1.6vw, 1.1rem) 0;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .track {

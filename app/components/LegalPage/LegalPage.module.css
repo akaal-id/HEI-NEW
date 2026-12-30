@@ -1,16 +1,16 @@
 .page {
   min-height: 100vh;
   background: var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .heroSection {
   position: relative;
   width: 100%;
-  padding: 10rem 3rem 4.5rem;
+  padding-block: 10rem 4.5rem;
   background: var(--hei26-linearblue);
   overflow: hidden;
   isolation: isolate;
+  padding-inline: var(--page-edge);
 }
 
 .heroSection::before {
@@ -107,7 +107,7 @@
 .content {
   position: relative;
   z-index: 1;
-  padding: 4rem 3rem 6rem;
+  padding: 4rem var(--page-edge) 6rem;
 }
 
 .contentInner {
@@ -186,11 +186,11 @@
 
 @media (max-width: 1024px) {
   .heroSection {
-    padding: 8rem 1.25rem 3.5rem;
+    padding-block: 8rem 3.5rem;
   }
 
   .content {
-    padding: 3rem 1.25rem 5rem;
+    padding-block: 3rem 5rem;
   }
 
   .decoration {
@@ -202,11 +202,11 @@
 
 @media (max-width: 768px) {
   .heroSection {
-    padding: 7rem 1rem 3rem;
+    padding-block: 7rem 3rem;
   }
 
   .content {
-    padding: 2.5rem 1rem 4rem;
+    padding-block: 2.5rem 4rem;
   }
 
   .heroContainer {
@@ -230,7 +230,7 @@
 
 @media (max-width: 480px) {
   .heroSection {
-    padding: 6.25rem 0.85rem 2.5rem;
+    padding-block: 6.25rem 2.5rem;
   }
 
   .heroTitle {

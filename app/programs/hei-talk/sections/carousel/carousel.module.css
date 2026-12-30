@@ -4,7 +4,7 @@
 
 .section {
   width: 100%;
-  padding: clamp(5rem, 10vw, 9rem) clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(5rem, 10vw, 9rem);
   background:
     radial-gradient(
       90% 70% at 50% 110%,
@@ -12,8 +12,8 @@
       transparent 60%
     ),
     var(--hei26-deepgreen);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   overflow: hidden;
+  padding-inline: var(--page-edge);
 }
 
 .container {
@@ -56,7 +56,6 @@
 }
 
 .title em {
-  font-family: var(--font-lora), serif;
   font-style: italic;
   font-weight: 500;
   background: linear-gradient(95deg, var(--hei26-gold-soft) 0%, var(--hei26-amber) 80%);

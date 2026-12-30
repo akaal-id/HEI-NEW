@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, GalleryHorizontal, LogOut, SlidersHorizontal } from 'lucide-react';
 import { createSupabaseBrowserClient } from '../../lib/supabaseBrowserAuth';
+import Button from '../../components/Button/Button';
 import styles from './AdminShell.module.css';
 
 const NAV_ITEMS = [
@@ -65,10 +66,10 @@ export default function AdminShell({ email, children }: AdminShellProps) {
                 Signed in as
                 <strong>{email}</strong>
               </div>
-              <button type="button" className={styles.logoutButton} onClick={handleLogout}>
+              <Button variant="stroke" size="sm" onClick={handleLogout}>
                 <LogOut size={14} />
                 Log out
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -1,7 +1,7 @@
 .section {
   position: relative;
   width: 100%;
-  padding: 8rem 2rem;
+  padding: 8rem var(--page-edge);
   background:
     radial-gradient(
       120% 80% at 100% 0%,
@@ -14,7 +14,6 @@
       transparent 65%
     ),
     var(--background);
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   z-index: 1;
   isolation: isolate;
 }
@@ -255,21 +254,6 @@
   cursor: not-allowed;
 }
 
-.actionButton {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.actionButton:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.actionButton:disabled:hover {
-  transform: none;
-}
-
 .successBox {
   display: flex;
   align-items: flex-start;
@@ -325,23 +309,9 @@
   color: #b1342a;
 }
 
+.actionButton,
 .linkButton {
   align-self: flex-start;
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--hei26-skyblue);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.linkButton:hover {
-  color: var(--hei26-dongkerblue);
 }
 
 .helperText {
@@ -354,7 +324,7 @@
 
 @media (max-width: 1024px) {
   .section {
-    padding: 6rem 1.5rem;
+    padding-block: 6rem;
   }
 
   .card {
@@ -404,22 +374,16 @@
     max-width: 100%;
   }
 
-  .actionButton {
-    align-self: stretch;
+  .previewColumn {
     width: 100%;
   }
 
-  .previewColumn {
-    width: 100%;
+  .actionButton {
+    align-self: stretch;
   }
 
   .previewCard .imageColumn {
     width: 100%;
     flex-basis: auto;
-  }
-
-  .actionButton > span:first-child {
-    flex: 1;
-    justify-content: center;
   }
 }

@@ -7,6 +7,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 import { DEFAULT_NAV_MENU, type NavMenuItem, type NavMenuLink } from '../../lib/navMenu';
+import Button from '../Button/Button';
+import { openPage } from '../LoadingScreen/usePageLoader';
 import styles from './Navbar.module.css';
 
 /** Home page sections, in page order. Each id must exist on the home page. */
@@ -20,6 +22,9 @@ const HOME_SECTIONS = [
   { id: 'articles', label: 'Articles' },
   { id: 'archive', label: 'HEI 2026 Archive' },
 ];
+
+/** Has an X instead of the menu, so nothing distracts from the registration. */
+export const EXHIBITOR_PATH = '/register/exhibitor';
 
 /** Lets the sidebar start sliding out, and the page unlock, before scrolling. */
 const SCROLL_DELAY_MS = 300;
@@ -44,19 +49,28 @@ export default function Navbar({
   const lenis = useLenis();
   const [isOpen, setIsOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const [pendingSection, setPendingSection] = useState<string | null>(null);
+  const [pendingSection, setPendingSection] = useState<{ id: string; isJump: boolean } | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstPath = useRef(pathname);
+  const hasHistory = useRef(false);
+
+  useEffect(() => {
+    if (pathname !== firstPath.current) hasHistory.current = true;
+  }, [pathname]);
 
   // Slide away on scroll down, come back on scroll up.
   useEffect(() => {
     let lastY = window.scrollY;
     const handleScroll = () => {
       const y = window.scrollY;
+      setIsAtTop(y < 8);
       if (Math.abs(y - lastY) < 4) return;
       setIsHidden(y > lastY && y > 80);
       lastY = y;
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -82,9 +96,10 @@ export default function Navbar({
   useEffect(() => {
     if (!pendingSection || pathname !== '/') return;
     const timer = setTimeout(() => {
-      const target = document.getElementById(pendingSection);
+      const target = document.getElementById(pendingSection.id);
       if (target) {
-        if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+        // Right after a page change lenis still knows the old page's height, so jumps are left to the browser.
+        if (lenis && !pendingSection.isJump) lenis.scrollTo(target, { duration: 1.4 });
         else target.scrollIntoView();
       }
       setPendingSection(null);
@@ -93,13 +108,22 @@ export default function Navbar({
   }, [pendingSection, pathname, lenis]);
 
   const close = () => setIsOpen(false);
+  const isExit = pathname === EXHIBITOR_PATH;
+  // Only these pages start with a background made to show through.
+  const isTransparent = isAtTop && (pathname === '/' || isExit) && !isOpen;
+
+  /** Back to the page they came from, or home when they opened the registration directly. */
+  const exit = () => {
+    if (hasHistory.current || document.referrer.startsWith(`${window.location.origin}/`)) router.back();
+    else openPage('/');
+  };
 
   const goToSection = (event: React.MouseEvent, id: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     close();
-    setPendingSection(id);
-    if (pathname !== '/') router.push('/');
+    // From another page the loading screen opens the home page, and the section is there when it lifts.
+    setPendingSection({ id, isJump: pathname !== '/' });
   };
 
   const renderLink = (item: NavMenuLink, className: string, parentEnabled = true) =>
@@ -153,7 +177,7 @@ export default function Navbar({
   return (
     <>
       <header
-        className={`${styles.navbar} ${isOpen ? styles.open : ''} ${isHidden && !isOpen ? styles.hidden : ''}`}
+        className={`${styles.navbar} ${isOpen ? styles.open : ''} ${isExit ? styles.exit : ''} ${isTransparent ? styles.transparent : ''} ${isHidden && !isOpen ? styles.hidden : ''}`}
         onFocus={() => setIsHidden(false)}
       >
         <div className={styles.bar}>
@@ -161,10 +185,10 @@ export default function Navbar({
             ref={toggleRef}
             type="button"
             className={styles.toggle}
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isOpen}
-            aria-controls="site-sidebar"
-            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isExit ? 'Leave registration' : isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isExit ? undefined : isOpen}
+            aria-controls={isExit ? undefined : 'site-sidebar'}
+            onClick={isExit ? exit : () => setIsOpen(!isOpen)}
           >
             <span className={styles.strip} />
             <span className={styles.strip} />
@@ -182,9 +206,9 @@ export default function Navbar({
           </Link>
 
           {registerButtonVisible && (
-            <a href="#contact" className={styles.cta} onClick={close}>
+            <Button href="#contact" size="sm" onDark={isOpen} className={styles.cta} onClick={close}>
               Contact Us
-            </a>
+            </Button>
           )}
         </div>
       </header>

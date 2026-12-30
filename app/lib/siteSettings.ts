@@ -6,6 +6,7 @@ export interface SiteSettings {
   navMenu: NavMenuItem[];
   registerButtonVisible: boolean;
   registerButtonEnabled: boolean;
+  /** Unused since the Contact Us side button was removed; the database column still exists. */
   sidebarContactVisible: boolean;
   sidebarGuideVisible: boolean;
   sidebarScheduleVisible: boolean;

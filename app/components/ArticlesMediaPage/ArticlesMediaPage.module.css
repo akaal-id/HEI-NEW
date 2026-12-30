@@ -1,9 +1,10 @@
 .section {
-  padding: 4rem 2rem;
+  padding-block: 4rem;
   min-height: 100vh;
   background: var(--background);
   opacity: 0;
   transition: opacity 0.6s ease-out;
+  padding-inline: var(--page-edge);
 }
 
 .section.fadeIn {
@@ -48,7 +49,6 @@
   padding: 0.75rem 2rem;
   background: none;
   border: none;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: 1rem;
   font-weight: 600;
   color: rgba(0, 73, 102, 0.7);
@@ -107,7 +107,6 @@
   padding: 0.75rem 1rem 0.75rem 3rem;
   border: 1px solid rgba(0, 73, 102, 0.2);
   border-radius: 8px;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: 0.875rem;
   color: var(--hei26-dongkerblue);
   background: white;
@@ -138,7 +137,6 @@
   padding: 0.75rem 1rem;
   border: 1px solid rgba(0, 73, 102, 0.2);
   border-radius: 8px;
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 0.875rem;
   color: var(--hei26-dongkerblue);
   background: white;
@@ -262,17 +260,10 @@
   margin: 1rem 0;
 }
 
-.readMoreButton {
-  align-self: flex-start;
-  margin-top: auto;
-  margin-left: -1.5rem;
-}
-
 .noResults {
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 2rem;
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 1.125rem;
   color: var(--hei26-dongkerblue);
   opacity: 0.6;
@@ -289,40 +280,6 @@
   flex-wrap: wrap;
 }
 
-.paginationButton {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  background: white;
-  border: 1px solid rgba(0, 73, 102, 0.2);
-  border-radius: 8px;
-  font-family: var(--font-plus-jakarta-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--hei26-dongkerblue);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.paginationButton:hover:not(:disabled) {
-  background: var(--hei26-skyblue);
-  color: white;
-  border-color: var(--hei26-skyblue);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(29, 116, 183, 0.2);
-}
-
-.paginationButton:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.paginationIcon {
-  width: 18px;
-  height: 18px;
-}
-
 .paginationNumbers {
   display: flex;
   align-items: center;
@@ -337,7 +294,6 @@
   background: white;
   border: 1px solid rgba(0, 73, 102, 0.2);
   border-radius: 8px;
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--hei26-dongkerblue);
@@ -381,7 +337,6 @@
 }
 
 .yearGroupsTitle {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 700;
   color: var(--hei26-dongkerblue);
@@ -455,12 +410,10 @@
   font-size: clamp(20px, 1.6vw, 24px);
   font-weight: 600;
   width: fit-content;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .yearGroupCount {
   color: white;
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(12px, 1.6vw, 14px);
   font-weight: 400;
   margin: 0;
@@ -468,7 +421,6 @@
 }
 
 .yearGroupTitle {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(20px, 2.5vw, 24px);
   font-weight: 700;
   color: var(--hei26-dongkerblue);
@@ -508,7 +460,6 @@
 }
 
 .galleryModalTitle {
-  font-family: var(--font-plus-jakarta-sans), sans-serif;
   font-size: clamp(24px, 4vw, 32px);
   font-weight: 700;
   color: white;
@@ -637,7 +588,6 @@
 }
 
 .carouselInfo h3 {
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -648,7 +598,6 @@
   padding: 0.5rem 1rem;
   background: rgba(255, 255, 255, 0.2);
   border-radius: 20px;
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -663,7 +612,6 @@
 }
 
 .catalogueTitle {
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--hei26-dongkerblue);
@@ -720,7 +668,6 @@
 }
 
 .catalogueTitleText {
-  font-family: var(--font-plus-jakarta-sans);
   font-size: 0.875rem;
   font-weight: 600;
   color: white;
@@ -729,7 +676,7 @@
 /* Mobile Styles */
 @media (max-width: 768px) {
   .section {
-    padding: 2rem 1rem;
+    padding-block: 2rem;
   }
 
   .tabs {
@@ -815,12 +762,6 @@
 
   .divider {
     margin: 0.75rem 0;
-  }
-
-  .readMoreButton {
-    margin-top: 0;
-    margin-left: -1.5rem;
-    align-self: flex-start;
   }
 
   .galleryCarousel {

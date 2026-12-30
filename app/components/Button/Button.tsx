@@ -1,94 +1,72 @@
-import { ArrowUpRight, LucideIcon } from 'lucide-react';
 import styles from './Button.module.css';
-
-type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'yellow';
 
 interface ButtonProps {
   children: React.ReactNode;
-  onClick?: (e?: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
+  /** primary: main action. yellow: sales action. secondary, stroke, tertiary: from most to least visible companion. */
+  variant?: 'primary' | 'yellow' | 'secondary' | 'stroke' | 'tertiary';
+  size?: 'md' | 'sm';
+  /** For buttons on a dark or photo background. */
+  onDark?: boolean;
   href?: string;
+  onClick?: (e?: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   className?: string;
-  textClassName?: string;
-  iconClassName?: string;
   type?: 'button' | 'submit' | 'reset';
   ariaLabel?: string;
-  icon?: LucideIcon;
-  variant?: ButtonVariant;
   target?: '_blank' | '_self' | '_parent' | '_top';
   rel?: string;
   disabled?: boolean;
 }
 
-export default function Button({ 
-  children, 
-  onClick, 
-  href, 
-  className,
-  textClassName,
-  iconClassName,
+/** The one button style of the site. Primary and yellow carry a chevron that grows into an arrow on hover. */
+export default function Button({
+  children,
+  variant = 'primary',
+  size = 'md',
+  onDark = false,
+  href,
+  onClick,
+  className = '',
   type = 'button',
   ariaLabel,
-  icon,
-  variant = 'primary',
   target,
   rel,
   disabled,
 }: ButtonProps) {
-  const variantClass = styles[variant];
-  const buttonClass = `${styles.button} ${variantClass} ${className || ''}`.trim();
-  const textClass = `${styles.text} ${textClassName || ''}`.trim();
-  const iconContainerClass = `${styles.iconContainer} ${iconClassName || ''}`.trim();
+  const classes = [styles.button, styles[variant], size === 'sm' && styles.sm, onDark && styles.onDark, className]
+    .filter(Boolean)
+    .join(' ');
 
-  // Show icon if: not tertiary variant AND icon is provided (or use default ArrowUpRight for primary/secondary/yellow)
-  const showIcon = variant !== 'tertiary' && (icon !== undefined || variant === 'primary' || variant === 'secondary' || variant === 'yellow');
-  const IconComponent = icon !== undefined ? icon : (variant !== 'tertiary' ? ArrowUpRight : undefined);
-
-  const buttonContent = (
+  const content = (
     <>
-      <span className={textClass}>{children}</span>
-      {showIcon && IconComponent && (
-        <div className={iconContainerClass}>
-          <IconComponent className={styles.icon} />
-      </div>
+      {children}
+      {(variant === 'primary' || variant === 'yellow') && (
+        <svg className={styles.arrow} viewBox="0 0 16 16" aria-hidden="true">
+          <path className={styles.line} d="M11 8H-2" />
+          <path d="M6 3l5 5-5 5" />
+        </svg>
       )}
     </>
   );
 
-  // If href is provided, render as <a> tag for SEO
   if (href) {
-    // Determine if link is external
-    const isExternal = href.startsWith('http://') || href.startsWith('https://') || href.startsWith('//');
-    const isHashLink = href.startsWith('#');
-    
-    // Set default target and rel for external links
-    const linkTarget = target || (isExternal ? '_blank' : undefined);
-    const linkRel = rel || (isExternal && !isHashLink ? 'noopener noreferrer' : undefined);
-
+    const isExternal = /^(https?:)?\/\//.test(href);
     return (
-      <a 
-        href={href} 
-        className={buttonClass}
-        aria-label={ariaLabel || (typeof children === 'string' ? children : undefined)}
+      <a
+        href={href}
+        className={classes}
+        aria-label={ariaLabel}
         onClick={onClick}
-        target={linkTarget}
-        rel={linkRel}
+        target={target ?? (isExternal ? '_blank' : undefined)}
+        rel={rel ?? (isExternal ? 'noopener noreferrer' : undefined)}
       >
-        {buttonContent}
+        {content}
       </a>
     );
   }
 
-  // If no href, render as <button> tag
   return (
-    <button 
-      onClick={onClick} 
-      className={buttonClass}
-      type={type}
-      aria-label={ariaLabel || (typeof children === 'string' ? children : undefined)}
-      disabled={disabled}
-    >
-      {buttonContent}
+    <button type={type} className={classes} aria-label={ariaLabel} onClick={onClick} disabled={disabled}>
+      {content}
     </button>
   );
 }
-
