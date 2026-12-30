@@ -11,11 +11,6 @@
   color: var(--hei26-deepgreen);
 }
 
-/* No bottom navigation here, so no room kept for it (globals.css). */
-:global(body):has(.page) {
-  padding-bottom: 0;
-}
-
 .eyebrow {
   composes: eyebrow from '../Hero/Hero.module.css';
 }

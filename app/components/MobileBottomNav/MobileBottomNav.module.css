@@ -75,3 +75,11 @@
     color: inherit;
   }
 }
+
+/* Keeps room for the bar on pages that show it. */
+@media (max-width: 768px) {
+  :global(body):has(.nav) {
+    --bottom-nav: 4.5rem;
+    padding-bottom: calc(var(--bottom-nav) + env(safe-area-inset-bottom, 0px));
+  }
+}

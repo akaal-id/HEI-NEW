@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation';
 import Navbar, { EXHIBITOR_PATH } from '../Navbar/Navbar';
 import Footer from '../Footer/Footer';
-import MobileBottomNav from '../MobileBottomNav/MobileBottomNav';
 import ContactButton from '../ContactButton/ContactButton';
 import ScrollToTop from '../ScrollToTop/ScrollToTop';
 import SmoothScroll from '../SmoothScroll/SmoothScroll';
@@ -39,7 +38,7 @@ export default function SiteChrome({ children, settings }: SiteChromeProps) {
       )}
       {children}
       {settings.footerVisible && !isRegistration && <Footer />}
-      {settings.navbarVisible && !isRegistration && <MobileBottomNav />}
+      {/* <MobileBottomNav /> is hidden for now. Put it back here, with settings.navbarVisible && !isRegistration. */}
       {!isRegistration && <ScrollToTop />}
       <ContactButton
         guideVisible={settings.sidebarGuideVisible && !isRegistration}

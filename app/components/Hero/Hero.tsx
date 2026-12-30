@@ -89,8 +89,9 @@ export default function Hero() {
     };
     const measure = () => {
       const isMobile = window.matchMedia('(max-width: 768px)').matches;
-      // The fixed bottom navigation covers 4.5rem on phones.
-      const viewHeight = document.documentElement.clientHeight - (isMobile ? 72 : 0);
+      // The body keeps this much room for the bottom navigation, when it is shown.
+      const bottomNav = parseFloat(getComputedStyle(document.body).paddingBottom);
+      const viewHeight = document.documentElement.clientHeight - bottomNav;
       let overflow = stage.offsetHeight - viewHeight;
       const pin = overflow > 0 ? viewHeight * (isMobile ? 0.35 : 0.5) : 0;
       sceneHeight = scene.offsetHeight;

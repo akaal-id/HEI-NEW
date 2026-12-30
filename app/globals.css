@@ -74,12 +74,6 @@ h4 {
   font-family: var(--font-headline), sans-serif;
 }
 
-@media (max-width: 768px) {
-  body {
-    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-  }
-}
-
 /* Hairlines marking the content width down to the footer; the navbar draws its own on top. */
 .page-guides {
   position: fixed;
